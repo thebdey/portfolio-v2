@@ -1,0 +1,209 @@
+import { motion, useReducedMotion } from 'motion/react'
+import { KhmerOrnament } from './KhmerOrnament'
+import { STRIPE_BACKGROUNDS, TAG_RADII, TAPE_BACKGROUNDS } from '../data/patterns'
+import type { ProjectItem } from '../data/projects'
+
+interface ProjectCardProps {
+  project: ProjectItem
+  variant: 'home' | 'projects'
+  onSelect?: (project: ProjectItem) => void
+  restingRotateDeg?: number
+  entranceDelay?: number
+}
+
+/** Editorial project card used on Home and Projects. */
+export function ProjectCard({
+  project,
+  variant,
+  onSelect,
+  restingRotateDeg,
+  entranceDelay = 0,
+}: ProjectCardProps) {
+  const reduceMotion = useReducedMotion()
+  const stripe = STRIPE_BACKGROUNDS[project.stripeTheme]
+  const tape = TAPE_BACKGROUNDS[project.tapeColor]
+  const isHome = variant === 'home'
+  const TitleTag = isHome ? 'h3' : 'h2'
+  const interactive = Boolean(onSelect)
+  const descriptionId = `project-desc-${project.id}-${variant}`
+  const restingRotate = restingRotateDeg ?? project.cardRotateDeg
+
+  const handleCardClick = () => {
+    onSelect?.(project)
+  }
+
+  const handleCardKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (!interactive) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      onSelect?.(project)
+    }
+  }
+
+  return (
+    <article
+      id={variant === 'projects' ? project.id : undefined}
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-haspopup={interactive ? 'dialog' : undefined}
+      aria-label={interactive ? `View details for ${project.title}` : undefined}
+      aria-describedby={interactive ? descriptionId : undefined}
+      onClick={interactive ? handleCardClick : undefined}
+      onKeyDown={interactive ? handleCardKeyDown : undefined}
+      className={`project-card-wrapper relative flex ${
+        isHome ? 'w-full' : 'h-full scroll-mt-24'
+      } ${interactive ? 'cursor-pointer focus-visible:outline-offset-4' : ''}`}
+    >
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: entranceDelay }}
+        className="relative flex h-full w-full flex-col"
+      >
+        <motion.div
+          initial={false}
+          animate={
+            reduceMotion ? undefined : { rotate: restingRotate, y: 0, scale: 1 }
+          }
+          whileHover={
+            !reduceMotion && interactive
+              ? { rotate: 0, y: -3, scale: 1.01 }
+              : undefined
+          }
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: 'center 35%' }}
+          className="relative flex h-full w-full flex-col"
+        >
+        {!isHome && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-3 left-1/2 z-[2] -ml-[35px] h-5 w-[70px]"
+            style={{
+              background: tape,
+              transform: `rotate(${project.tapeRotateDeg}deg)`,
+            }}
+          />
+        )}
+
+        <div className="project-card-frame relative flex w-full flex-1 flex-col overflow-hidden text-left">
+          {isHome && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 artboard-pattern opacity-[0.04]"
+            />
+          )}
+          <div
+            role="img"
+            aria-label={project.screenshotAriaLabel}
+            className={`project-card-media relative flex items-center justify-center border-b-2 border-[#2A1D1A] text-[11px] font-bold uppercase tracking-[0.18em] ${
+              isHome ? 'h-[112px] sm:h-[122px]' : 'aspect-[16/10]'
+            }`}
+            style={{
+              background: stripe.background,
+              color: stripe.textColor,
+            }}
+          >
+            {isHome && (
+              <>
+                <KhmerOrnament className="absolute left-2 top-2 h-5 w-5 text-[#2A1D1A]/30" />
+                <KhmerOrnament className="absolute right-2 top-2 h-5 w-5 -scale-x-100 text-[#2A1D1A]/30" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-3 bottom-2 border-t border-[#2A1D1A]/10"
+                />
+              </>
+            )}
+            <span
+              className={`font-hand absolute left-2.5 top-2.5 z-[1] border-2 border-[#2A1D1A] bg-[#F2E5C6] px-2 py-[1px] font-normal leading-[1.2] tracking-normal text-[#2A1D1A] ${
+                isHome ? 'text-[16px]' : 'text-[18px]'
+              }`}
+            >
+              {project.number}
+            </span>
+            <span className="relative z-[1]">Screenshot</span>
+          </div>
+
+          <div
+            className={`flex flex-1 flex-col ${
+              isHome ? 'px-4 pb-4 pt-3.5' : 'px-5 pb-5 pt-[18px]'
+            }`}
+          >
+            <TitleTag
+              className={`font-hand m-0 font-bold leading-none ${
+                isHome ? 'text-[26px] sm:text-[28px]' : 'text-[36px]'
+              }`}
+            >
+              {project.title}
+            </TitleTag>
+
+            <div
+              className={`text-[11px] font-bold uppercase tracking-[0.14em] text-[#2A1D1A] ${
+                isHome ? 'mt-1' : 'mt-1.5'
+              }`}
+            >
+              {project.subtitle}
+            </div>
+
+            {project.roleAndYear && !isHome && (
+              <div className="mt-1.5 text-[12.5px] font-medium text-[#2A1D1A]">
+                {project.roleAndYear}
+              </div>
+            )}
+
+            <p
+              id={descriptionId}
+              className={`text-[14px] ${
+                isHome
+                  ? 'mt-2.5 leading-[1.4] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden'
+                  : 'mt-3.5 leading-[1.5]'
+              }`}
+            >
+              {project.description}
+            </p>
+
+            <div
+              className={`flex flex-wrap ${
+                isHome ? 'mt-3 gap-1.5' : 'mt-4 gap-2'
+              }`}
+            >
+              {(isHome ? project.tags.slice(0, 3) : project.tags).map((tag, index) => (
+                <span
+                  key={tag}
+                  className={`border-[1.5px] border-[#2A1D1A] text-[11px] font-bold ${
+                    isHome ? 'px-2 py-[2px]' : 'px-2.5 py-[3px]'
+                  }`}
+                  style={{ borderRadius: TAG_RADII[index % TAG_RADII.length] }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div
+              className={`mt-auto flex flex-wrap ${
+                isHome
+                  ? 'gap-x-4 gap-y-1.5 pt-3.5'
+                  : 'gap-x-6 gap-y-2 pt-5'
+              }`}
+            >
+              {project.links.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(event) => event.stopPropagation()}
+                  className="txt-link text-[13px] font-bold"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+        </motion.div>
+      </motion.div>
+    </article>
+  )
+}
