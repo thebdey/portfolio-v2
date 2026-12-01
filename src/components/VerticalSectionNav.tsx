@@ -37,9 +37,21 @@ function getActivationLine() {
   // Consistent reference below sticky header; low enough to work with centered sections.
   return Math.max(HEADER_OFFSET + 40, Math.round(window.innerHeight * 0.34))
 }
+const TOP_SCROLL_THRESHOLD = 5
 
 function getScrollTarget(el: HTMLElement) {
   // Prefer visible content anchor to avoid centering large top padding.
+/**
+ * ProjectModal locks the page with `position: fixed; top: -scrollY`, which
+ * resets window.scrollY to 0 without visually moving any section. Detect that
+ * state so active-section math can rely on stable bounding rects instead.
+ */
+function isPageScrollLocked() {
+  if (typeof document === 'undefined') return false
+  const { body } = document
+  return body.style.position === 'fixed' || body.style.overflow === 'hidden'
+}
+
   const anchor =
     el.querySelector<HTMLElement>('[data-nav-anchor]') ??
     (el.firstElementChild instanceof HTMLElement ? el.firstElementChild : null)
@@ -48,7 +60,14 @@ function getScrollTarget(el: HTMLElement) {
 
 function getActiveSectionId(sections: SectionDef[]) {
   if (!sections.length) return ''
-  if (window.scrollY <= 5) return sections[0].id
+  const scrollLocked = isPageScrollLocked()
+  // At the absolute top, always anchor on the first section. This also covers
+  // initial paint, scroll restoration, and scrolling back up to the top.
+  // Skip while a modal locks scrolling: its position:fixed lock drops scrollY
+  // to 0 even though the underlying page has not moved.
+  if (!scrollLocked && window.scrollY <= TOP_SCROLL_THRESHOLD) {
+    return sections[0].id
+  }
 
   const activationLine = getActivationLine()
   let current = sections[0].id
@@ -62,16 +81,19 @@ function getActiveSectionId(sections: SectionDef[]) {
 
   const atBottom =
     window.innerHeight + window.scrollY >=
-    document.documentElement.scrollHeight - 24
+      document.documentElement.scrollHeight - 24
   if (atBottom) current = sections[sections.length - 1].id
   return current
 }
 
+    // While locked, body is fixed at -scrollY, so viewport-relative section
+    // tops remain identical to the pre-modal page and stay authoritative.
 /** Fixed right-side per-page editorial section progress navigation. */
 export function VerticalSectionNav() {
   const { pathname } = useLocation()
   const sections = getSections(pathname)
   if (!sections.length) return null
+    !scrollLocked &&
   return <VerticalSectionNavInner key={pathname} sections={sections} />
 }
 
