@@ -93,6 +93,8 @@ export function Projects() {
 
         <Reveal className="h-full" delay={reduceMotion ? 0 : 0.12 + allProjects.length * 0.06}>
           <article className="flex h-full" style={{ transform: 'rotate(0.6deg)' }}>
+            entrance="mount"
+            entranceEffect="drop-in"
             <div className="flex min-h-[320px] w-full flex-col items-center justify-center gap-3.5 border-[3px] border-dashed border-[#2A1D1A] p-6 text-center">
               <svg
                 width="44"
