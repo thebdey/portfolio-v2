@@ -80,7 +80,7 @@ export function Projects() {
         </h1>
         <Squiggle width={280} height={18} className="mt-2.5 h-auto w-[min(280px,80vw)]" />
         <p className="font-hand mt-5 max-w-[500px] text-[24px] font-medium leading-[1.25] text-[#2A1D1A] sm:text-[26px]">
-          Five projects, with code and demos where I have them.
+          {noOrphan('Five projects, with code and demos where I have them.')}
         </p>
       </motion.div>
 
@@ -123,7 +123,7 @@ export function Projects() {
                 />
               </svg>
               <h2 className="font-hand m-0 text-[34px] font-bold leading-[1.05]">
-                next one&apos;s still cooking
+                {noOrphan("next one's still cooking")}
               </h2>
             </div>
           </article>
