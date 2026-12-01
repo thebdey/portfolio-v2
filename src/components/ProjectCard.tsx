@@ -155,7 +155,7 @@ export function ProjectCard({
               id={descriptionId}
               className={`text-[14px] ${
                 isHome
-                  ? 'mt-2.5 leading-[1.4] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden'
+                  ? 'mt-2.5 leading-[1.4] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:4] overflow-hidden'
                   : 'mt-3.5 leading-[1.5]'
               }`}
             >
