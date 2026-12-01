@@ -7,6 +7,10 @@ import { Squiggle } from '../components/Squiggle'
 import { allProjects, type ProjectItem } from '../data/projects'
 
 /** Projects page: the full editorial project list plus the in-progress placeholder. */
+/** Stable heading targets so opening a modal never replays the entrance. */
+const HEADING_HIDDEN = { opacity: 0, scale: 1.06 }
+const HEADING_VISIBLE = { opacity: 1, scale: 1 }
+
 export function Projects() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
   const reduceMotion = useReducedMotion()
