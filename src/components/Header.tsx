@@ -56,14 +56,13 @@ export function Header() {
               `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
             }
           >
-            Home
-          </NavLink>
+            <BrandFlower size={26} />
+            <span>thebdey</span>
+          </Link>
 
-          {/* Placeholder nav item: About page is intentionally not implemented yet. */}
-          <span
-            aria-disabled="true"
-            title="About page coming soon"
-            className="nav-link nav-link-disabled select-none font-medium"
+          <nav
+            aria-label="Primary"
+            className="order-3 flex w-full items-center justify-center gap-5 text-[14px] sm:order-none sm:w-auto sm:gap-6"
           >
             <NavLink
               to="/"
