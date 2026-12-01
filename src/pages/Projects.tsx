@@ -4,6 +4,7 @@ import { ProjectCard } from '../components/ProjectCard'
 import { ProjectModal } from '../components/ProjectModal'
 import { Reveal } from '../components/Reveal'
 import { Squiggle } from '../components/Squiggle'
+import { noOrphan } from '../lib/noOrphan'
 import { allProjects, type ProjectItem } from '../data/projects'
 
 /** Projects page: the full editorial project list plus the in-progress placeholder. */
@@ -76,7 +77,7 @@ export function Projects() {
           id="projects-heading"
           className="font-hand -rotate-[1deg] text-[clamp(42px,13vw,52px)] font-bold leading-none text-[#2A1D1A] sm:text-[clamp(52px,7.5vw,86px)]"
         >
-          all the projects
+          {noOrphan('all the projects')}
         </h1>
         <Squiggle width={280} height={18} className="mt-2.5 h-auto w-[min(280px,80vw)]" />
         <p className="font-hand mt-5 max-w-[500px] text-[24px] font-medium leading-[1.25] text-[#2A1D1A] sm:text-[26px]">
