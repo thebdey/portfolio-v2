@@ -77,7 +77,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 16px;
+  height: 32px;
+  padding: 4px 16px;
   background: #2A1D1A;
   color: #F2E5C6;
   border: 2px solid #2A1D1A;
@@ -85,17 +86,6 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
-}
-
-.btn-solid:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #D9457F;
-}
-
-.btn-solid:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 #D9457F;
 }
 
 .txt-link {
@@ -104,7 +94,23 @@
   transition: background-color 160ms ease;
 }
 
+.btn-press {
+  --press-shadow: #2A1D1A;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.btn-press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--press-shadow);
+}
+
+.btn-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--press-shadow);
+}
+
 .txt-link:hover {
+  --press-shadow: #D9457F;
   background: #F2E5C6;
 }
 
