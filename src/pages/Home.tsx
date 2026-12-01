@@ -243,12 +243,13 @@ export function Home() {
             </h2>
             <Squiggle width={210} height={16} className="mt-1.5" />
             <p className="font-hand mt-4 text-[22px] font-medium leading-[1.2] text-[#2A1D1A] sm:text-[24px]">
-              three picks. the rest are on{' '}
+              {noOrphan('three picks. the rest are on')}
+              {'\u00A0'}
               <Link
                 to="/projects"
                 className="txt-link border-b-2 border-[#2A1D1A]"
               >
-                the projects page
+                {noOrphan('the projects page')}
               </Link>
               .
             </p>
