@@ -4,12 +4,22 @@ import { STRIPE_BACKGROUNDS, TAG_RADII, TAPE_BACKGROUNDS } from '../data/pattern
 import type { ProjectItem } from '../data/projects'
 
 interface ProjectCardProps {
+/** Stable motion targets so re-renders (e.g. opening the modal) never replay entrances. */
+const FADE_UP_HIDDEN = { opacity: 0, y: 18 }
+const FADE_UP_VISIBLE = { opacity: 1, y: 0 }
+const DROP_IN_HIDDEN = { opacity: 0, y: -35, scale: 1.1 }
+const DROP_IN_VISIBLE = { opacity: 1, y: 0, scale: 1 }
+
   project: ProjectItem
   variant: 'home' | 'projects'
   onSelect?: (project: ProjectItem) => void
   restingRotateDeg?: number
   entranceDelay?: number
 }
+  /** 'mount' plays as soon as the card mounts; 'in-view' waits for viewport entry. */
+  entrance?: 'mount' | 'in-view'
+  /** 'drop-in' starts above and slightly larger, then settles; 'fade-up' is the subtle rise. */
+  entranceEffect?: 'fade-up' | 'drop-in'
 
 /** Editorial project card used on Home and Projects. */
 export function ProjectCard({
@@ -19,6 +29,8 @@ export function ProjectCard({
   restingRotateDeg,
   entranceDelay = 0,
 }: ProjectCardProps) {
+  entrance = 'in-view',
+  entranceEffect = 'fade-up',
   const reduceMotion = useReducedMotion()
   const stripe = STRIPE_BACKGROUNDS[project.stripeTheme]
   const tape = TAPE_BACKGROUNDS[project.tapeColor]
@@ -28,6 +40,10 @@ export function ProjectCard({
   const descriptionId = `project-desc-${project.id}-${variant}`
   const restingRotate = restingRotateDeg ?? project.cardRotateDeg
 
+  const entranceOnMount = entrance === 'mount'
+  const dropIn = entranceEffect === 'drop-in'
+  const entranceHidden = dropIn ? DROP_IN_HIDDEN : FADE_UP_HIDDEN
+  const entranceVisible = dropIn ? DROP_IN_VISIBLE : FADE_UP_VISIBLE
   const handleCardClick = () => {
     onSelect?.(project)
   }
