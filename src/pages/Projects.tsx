@@ -31,8 +31,8 @@ export function Projects() {
         </svg>
       <motion.div
         className="relative flex flex-col items-center"
-        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-        animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : HEADING_HIDDEN}
+        animate={reduceMotion ? undefined : HEADING_VISIBLE}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <svg
