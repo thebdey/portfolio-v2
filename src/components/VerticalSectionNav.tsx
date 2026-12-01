@@ -177,7 +177,6 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
         navRect.top < footerRect.bottom
       setHiddenByFooter(overlaps)
     }
-
     let raf = 0
     const onScrollOrResize = () => {
       window.cancelAnimationFrame(raf)
@@ -186,10 +185,13 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
 
     checkFooter()
     window.addEventListener('scroll', onScrollOrResize, { passive: true })
+    // Re-sync after bfcache restores or the browser reapplies a saved scroll position.
+    window.addEventListener('pageshow', onScrollOrResize)
     window.addEventListener('resize', onScrollOrResize)
     return () => {
       window.cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScrollOrResize)
+      window.removeEventListener('pageshow', onScrollOrResize)
       window.removeEventListener('resize', onScrollOrResize)
     }
   }, [sections])
