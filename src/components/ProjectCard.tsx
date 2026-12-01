@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { KhmerOrnament } from './KhmerOrnament'
+import { noOrphan } from '../lib/noOrphan'
 import { STRIPE_BACKGROUNDS, TAG_RADII, TAPE_BACKGROUNDS } from '../data/patterns'
 import type { ProjectItem } from '../data/projects'
 
@@ -182,7 +183,7 @@ export function ProjectCard({
 
             {project.roleAndYear && !isHome && (
               <div className="mt-1.5 text-[12.5px] font-medium text-[#2A1D1A]">
-                {project.roleAndYear}
+                {noOrphan(project.roleAndYear)}
               </div>
             )}
 
@@ -194,7 +195,7 @@ export function ProjectCard({
                   : 'mt-3.5 leading-[1.5]'
               }`}
             >
-              {project.description}
+              {noOrphan(project.description)}
             </p>
 
             <div
