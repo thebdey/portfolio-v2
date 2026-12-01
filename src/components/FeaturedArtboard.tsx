@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { noOrphan } from '../lib/noOrphan'
 import { featuredProjects, type ProjectItem } from '../data/projects'
 import { ProjectCard } from './ProjectCard'
 import { ProjectModal } from './ProjectModal'
@@ -85,7 +86,7 @@ export function FeaturedArtboard() {
               <div className="mb-6 flex items-center justify-center sm:mb-8">
                 <div className="rotate-[-1deg] border-2 border-[#2A1D1A] bg-[#F2E5C6] px-4 py-1.5 shadow-[3px_3px_0_rgba(42,29,26,0.18)]">
                   <p className="font-hand text-[28px] font-bold leading-none text-[#2A1D1A] sm:text-[32px]">
-                    featured work
+                    {noOrphan('featured work')}
                   </p>
                 </div>
               </div>
