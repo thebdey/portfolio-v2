@@ -263,7 +263,14 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
       window.removeEventListener('wheel', onInterrupt)
       window.removeEventListener('touchstart', onInterrupt)
       window.removeEventListener('keydown', onInterruptKey)
-      if (programmaticRef.current?.cleanup === cleanup) {
+      // The scrollend fast path wraps `cleanup`, so compare the operation's
+      // identity instead of the cleanup reference when clearing the ref.
+      const activeProgrammatic = programmaticRef.current
+      if (
+        activeProgrammatic &&
+        activeProgrammatic.id === id &&
+        activeProgrammatic.targetY === top
+      ) {
         programmaticRef.current = null
       }
       syncActiveFromPosition()
