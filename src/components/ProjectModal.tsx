@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { KhmerOrnament } from './KhmerOrnament'
+import { noOrphan } from '../lib/noOrphan'
 import { STRIPE_BACKGROUNDS, TAG_RADII } from '../data/patterns'
 import { getFullProject, type ProjectItem } from '../data/projects'
 
@@ -208,7 +209,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </p>
 
                   <p className="mt-5 text-[15px] leading-[1.6] text-[#2A1D1A]">
-                    {details.description}
+                    {noOrphan(details.description)}
                   </p>
 
                   {details.roleAndYear && (
@@ -217,7 +218,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         Role / contribution
                       </p>
                       <p className="mt-1.5 text-[14px] font-medium leading-[1.5] text-[#2A1D1A]">
-                        {details.roleAndYear}
+                        {noOrphan(details.roleAndYear)}
                       </p>
                     </div>
                   )}
