@@ -121,7 +121,7 @@ export function Home() {
           <div className="flex justify-center self-end pb-1 sm:pb-2 lg:pb-0 lg:pt-16">
             <Polaroid
               label="Photo 1"
-              caption="caption for photo 1"
+              caption={noOrphan('caption for photo 1')}
               theme="teal"
               rotate={-0.9}
               tapeRotate={-0.7}
@@ -217,7 +217,7 @@ export function Home() {
           <div className="flex justify-center self-start -mt-6 sm:-mt-10 lg:-mt-20">
             <Polaroid
               label="Photo 2"
-              caption="caption for photo 2"
+              caption={noOrphan('caption for photo 2')}
               theme="pink"
               rotate={0.9}
               tapeRotate={0.7}
