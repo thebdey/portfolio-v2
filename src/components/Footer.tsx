@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
+import { noOrphan } from '../lib/noOrphan'
 
 /** Reference-inspired paper-art footer, shared across Home and Projects. */
 export function Footer() {
@@ -96,7 +97,9 @@ export function Footer() {
               <div className="font-hand text-[24px] font-medium leading-[1.25] sm:text-[26px]">
                 hi,
                 <br />
-                I&apos;m looking for an internship or a junior backend role. Write to me, I usually reply within a day.
+                {noOrphan(
+                  "I'm looking for an internship or a junior backend role. Write to me, I usually reply within a day.",
+                )}
               </div>
               <div
                 className="font-hand mt-2.5 text-[28px] font-bold leading-none sm:text-[30px]"
