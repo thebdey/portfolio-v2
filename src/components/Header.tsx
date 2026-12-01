@@ -65,28 +65,66 @@ export function Header() {
             title="About page coming soon"
             className="nav-link nav-link-disabled select-none font-medium"
           >
-            About
-          </span>
+            <NavLink
+              to="/"
+              end
+              onClick={handleSamePageTop('/')}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
+              }
+            >
+              Home
+            </NavLink>
 
-          <NavLink
-            to="/projects"
-            onClick={handleSamePageTop('/projects')}
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
-            }
-          >
-            Projects
-          </NavLink>
-        </nav>
+            <NavLink
+              to="/about"
+              onClick={handleSamePageTop('/about')}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
+              }
+            >
+              About
+            </NavLink>
 
-        <Link
-          to="/#contact"
-          onClick={handleContactClick}
-          className="btn-solid order-2 sm:order-none sm:justify-self-end"
-        >
-          Contact
-        </Link>
-      </div>
-    </header>
+            <NavLink
+              to="/projects"
+              onClick={handleSamePageTop('/projects')}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
+              }
+            >
+              Projects
+            </NavLink>
+          </nav>
+
+          <div className="order-2 flex shrink-0 items-center gap-2 sm:order-none sm:justify-self-end">
+            <button
+              ref={resumeButtonRef}
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={isResumeOpen}
+              onClick={() => setIsResumeOpen(true)}
+              className="btn-press inline-flex shrink-0 items-center justify-center whitespace-nowrap border-2 border-[#2A1D1A] bg-[#F2E5C6] px-[12px] py-[7px] text-[14px] font-bold leading-none text-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A]"
+            >
+              Resume
+            </button>
+
+            <Link
+              to="/#contact"
+              onClick={handleContactClick}
+              className="btn-solid btn-press order-2 sm:order-none sm:justify-self-end"
+            >
+              Contact
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <ResumeModal
+        open={isResumeOpen}
+        onClose={closeResume}
+        returnFocusRef={resumeButtonRef}
+      />
+    </>
   )
 }
