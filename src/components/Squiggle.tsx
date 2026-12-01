@@ -8,29 +8,27 @@ interface SquiggleProps {
 
 /** Hand-drawn underline used beneath the editorial section headings. */
 export function Squiggle({
-  width = 230,
-  height = 16,
+  width = 300,
+  height = 18,
   color = '#D9457F',
-  strokeWidth = 4,
+  strokeWidth = 5,
   className,
 }: SquiggleProps) {
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 230 16"
-      preserveAspectRatio="none"
+      viewBox="0 0 300 18"
       aria-hidden="true"
       className={className}
       style={{ display: 'block' }}
     >
       <path
-        d="M3 9 C18 1 30 15 46 8 S74 1 90 9 S118 15 134 7 S164 2 180 9 S210 14 227 6"
+        d="M3 10 C22 1 38 17 60 9 S98 1 120 10 S158 17 180 9 S218 2 240 10 S278 15 297 8"
         fill="none"
         stroke={color}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
       />
     </svg>
   )
