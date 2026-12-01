@@ -33,28 +33,13 @@ export function Header() {
   }
 
   return (
-    <header className="relative z-10 px-5 py-4 sm:px-10 sm:py-[18px]">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
-        <Link
-          to="/"
-          onClick={handleSamePageTop('/')}
-          className="flex items-center gap-[9px] text-[17px] font-bold tracking-[0.02em] text-[#2A1D1A]"
-        >
-          <BrandFlower size={26} />
-          <span>thebdey</span>
-        </Link>
-
-        <nav
-          aria-label="Primary"
-          className="order-3 flex w-full items-center justify-center gap-5 text-[14px] sm:order-none sm:w-auto sm:gap-6"
-        >
-          <NavLink
+    <>
+      <header className="relative z-20 px-5 py-4 sm:px-10 sm:py-[18px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+          <Link
             to="/"
-            end
             onClick={handleSamePageTop('/')}
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
-            }
+            className="flex items-center gap-[9px] text-[17px] font-bold tracking-[0.02em] text-[#2A1D1A]"
           >
             <BrandFlower size={26} />
             <span>thebdey</span>
