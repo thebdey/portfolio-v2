@@ -68,6 +68,10 @@
   background: linear-gradient(transparent 62%, rgba(217, 69, 127, 0.4) 62%);
 }
 
+.font-note {
+  font-family: 'Patrick Hand', 'Caveat', cursive;
+}
+
 ::selection {
   background: #D9457F;
   color: #F2E5C6;
