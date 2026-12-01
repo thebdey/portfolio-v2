@@ -1,13 +1,16 @@
+import { useCallback, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { BrandFlower } from './BrandFlower'
+import { ResumeModal } from './ResumeModal'
 
-/** Persistent header with branding, center nav links, and standalone Contact CTA button. */
+/** Persistent header with branding, center nav links, resume modal, and Contact CTA. */
 export function Header() {
   const location = useLocation()
+  const [isResumeOpen, setIsResumeOpen] = useState(false)
+  const resumeButtonRef = useRef<HTMLButtonElement>(null)
 
-  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (location.pathname !== '/') return
+  const closeResume = useCallback(() => setIsResumeOpen(false), [])
 
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('contact')
