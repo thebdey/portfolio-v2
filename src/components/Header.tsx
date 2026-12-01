@@ -9,13 +9,15 @@ export function Header() {
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (location.pathname !== '/') return
 
-    event.preventDefault()
+  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('contact')
     if (!target) return
 
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
+    event.preventDefault()
+
     target.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',
