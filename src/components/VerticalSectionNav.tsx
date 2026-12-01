@@ -227,7 +227,10 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
     const minTop = elTop - HEADER_OFFSET - 24
 
     let top: number
-    if (elHeight >= availableH) {
+    if (section?.scrollToTop) {
+      // Introduction is the page start: go to the absolute top, not its center.
+      top = 0
+    } else if (elHeight >= availableH) {
       // Tall sections: keep starting content visible below sticky header.
       top = minTop
     } else {
@@ -260,6 +263,7 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
       done = true
       window.cancelAnimationFrame(raf)
       window.clearTimeout(timeout)
+    const section = sections.find((item) => item.id === id)
       window.removeEventListener('wheel', onInterrupt)
       window.removeEventListener('touchstart', onInterrupt)
       window.removeEventListener('keydown', onInterruptKey)
