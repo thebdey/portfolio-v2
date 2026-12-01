@@ -16,11 +16,11 @@ export function Header() {
     const target = document.getElementById('contact')
     if (!target) return
 
+    event.preventDefault()
+
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
-    event.preventDefault()
-
     target.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',

@@ -7,11 +7,11 @@ import { Squiggle } from '../components/Squiggle'
 import { noOrphan } from '../lib/noOrphan'
 import { allProjects, type ProjectItem } from '../data/projects'
 
-/** Projects page: the full editorial project list plus the in-progress placeholder. */
 /** Stable heading targets so opening a modal never replays the entrance. */
 const HEADING_HIDDEN = { opacity: 0, scale: 1.06 }
 const HEADING_VISIBLE = { opacity: 1, scale: 1 }
 
+/** Projects page: the full editorial project list plus the in-progress placeholder. */
 export function Projects() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
   const reduceMotion = useReducedMotion()
@@ -93,13 +93,13 @@ export function Projects() {
             variant="projects"
             onSelect={setActiveProject}
             entranceDelay={reduceMotion ? 0 : 0.12 + index * 0.06}
+            entrance="mount"
+            entranceEffect="drop-in"
           />
         ))}
 
         <Reveal className="h-full" delay={reduceMotion ? 0 : 0.12 + allProjects.length * 0.06}>
           <article className="flex h-full" style={{ transform: 'rotate(0.6deg)' }}>
-            entrance="mount"
-            entranceEffect="drop-in"
             <div className="flex min-h-[320px] w-full flex-col items-center justify-center gap-3.5 border-[3px] border-dashed border-[#2A1D1A] p-6 text-center">
               <svg
                 width="44"

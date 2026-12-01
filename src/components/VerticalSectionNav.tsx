@@ -37,21 +37,10 @@ const PAGE_SECTIONS: Record<string, SectionDef[]> = {
 }
 
 const HEADER_OFFSET = 88
+const TOP_SCROLL_THRESHOLD = 5
 const SCROLL_SETTLE_PX = 2
 const SCROLL_MAX_WAIT_MS = 1400
 
-function getSections(pathname: string): SectionDef[] {
-  return PAGE_SECTIONS[pathname] ?? []
-}
-
-function getActivationLine() {
-  // Consistent reference below sticky header; low enough to work with centered sections.
-  return Math.max(HEADER_OFFSET + 40, Math.round(window.innerHeight * 0.34))
-}
-const TOP_SCROLL_THRESHOLD = 5
-
-function getScrollTarget(el: HTMLElement) {
-  // Prefer visible content anchor to avoid centering large top padding.
 /**
  * ProjectModal locks the page with `position: fixed; top: -scrollY`, which
  * resets window.scrollY to 0 without visually moving any section. Detect that
@@ -63,6 +52,17 @@ function isPageScrollLocked() {
   return body.style.position === 'fixed' || body.style.overflow === 'hidden'
 }
 
+function getSections(pathname: string): SectionDef[] {
+  return PAGE_SECTIONS[pathname] ?? []
+}
+
+function getActivationLine() {
+  // Consistent reference below sticky header; low enough to work with centered sections.
+  return Math.max(HEADER_OFFSET + 40, Math.round(window.innerHeight * 0.34))
+}
+
+function getScrollTarget(el: HTMLElement) {
+  // Prefer visible content anchor to avoid centering large top padding.
   const anchor =
     el.querySelector<HTMLElement>('[data-nav-anchor]') ??
     (el.firstElementChild instanceof HTMLElement ? el.firstElementChild : null)
@@ -86,25 +86,25 @@ function getActiveSectionId(sections: SectionDef[]) {
   for (const section of sections) {
     const el = document.getElementById(section.id)
     if (!el) continue
+    // While locked, body is fixed at -scrollY, so viewport-relative section
+    // tops remain identical to the pre-modal page and stay authoritative.
     const top = el.getBoundingClientRect().top
     if (top - activationLine <= 0) current = section.id
   }
 
   const atBottom =
+    !scrollLocked &&
     window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 24
   if (atBottom) current = sections[sections.length - 1].id
   return current
 }
 
-    // While locked, body is fixed at -scrollY, so viewport-relative section
-    // tops remain identical to the pre-modal page and stay authoritative.
 /** Fixed right-side per-page editorial section progress navigation. */
 export function VerticalSectionNav() {
   const { pathname } = useLocation()
   const sections = getSections(pathname)
   if (!sections.length) return null
-    !scrollLocked &&
   return <VerticalSectionNavInner key={pathname} sections={sections} />
 }
 
@@ -169,7 +169,6 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
     if (current) setActiveId((prev) => (prev === current ? prev : current))
   }, [sections])
 
-
   // Deterministic active section based on actual section positions.
   useEffect(() => {
     if (!sections.length) return
@@ -186,10 +185,13 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
     onScrollOrResize()
     window.addEventListener('scroll', onScrollOrResize, { passive: true })
     window.addEventListener('resize', onScrollOrResize)
+    // Re-sync after bfcache restores or the browser reapplies a saved scroll position.
+    window.addEventListener('pageshow', onScrollOrResize)
     return () => {
       window.cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScrollOrResize)
       window.removeEventListener('resize', onScrollOrResize)
+      window.removeEventListener('pageshow', onScrollOrResize)
     }
   }, [sections, syncActiveFromPosition])
 
@@ -210,6 +212,7 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
         navRect.top < footerRect.bottom
       setHiddenByFooter(overlaps)
     }
+
     let raf = 0
     const onScrollOrResize = () => {
       window.cancelAnimationFrame(raf)
@@ -218,13 +221,10 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
 
     checkFooter()
     window.addEventListener('scroll', onScrollOrResize, { passive: true })
-    // Re-sync after bfcache restores or the browser reapplies a saved scroll position.
-    window.addEventListener('pageshow', onScrollOrResize)
     window.addEventListener('resize', onScrollOrResize)
     return () => {
       window.cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScrollOrResize)
-      window.removeEventListener('pageshow', onScrollOrResize)
       window.removeEventListener('resize', onScrollOrResize)
     }
   }, [sections])
@@ -260,6 +260,7 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
     const viewportMid = viewportH / 2
     const availableH = viewportH - HEADER_OFFSET - 24
     const minTop = elTop - HEADER_OFFSET - 24
+    const section = sections.find((item) => item.id === id)
 
     let top: number
     if (section?.scrollToTop) {
@@ -298,7 +299,6 @@ function VerticalSectionNavInner({ sections }: { sections: SectionDef[] }) {
       done = true
       window.cancelAnimationFrame(raf)
       window.clearTimeout(timeout)
-    const section = sections.find((item) => item.id === id)
       window.removeEventListener('wheel', onInterrupt)
       window.removeEventListener('touchstart', onInterrupt)
       window.removeEventListener('keydown', onInterruptKey)

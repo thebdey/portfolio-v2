@@ -33,14 +33,6 @@
   }
 }
 
-.paper-canvas {
-  background-color: #EBD42C;
-  background-image:
-    radial-gradient(ellipse at 50% 40%, rgba(235, 212, 44, 0) 55%, rgba(120, 80, 0, 0.22) 100%),
-    radial-gradient(rgba(42, 29, 26, 0.1) 0.9px, transparent 1.1px);
-  background-size: auto, 7px 7px;
-}
-
 .cv-scroll {
   scrollbar-width: thin;
   scrollbar-color: #2A1D1A #F2E5C6;
@@ -60,12 +52,24 @@
   border: 3px solid #F2E5C6;
 }
 
+.paper-canvas {
+  background-color: #EBD42C;
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(235, 212, 44, 0) 55%, rgba(120, 80, 0, 0.22) 100%),
+    radial-gradient(rgba(42, 29, 26, 0.1) 0.9px, transparent 1.1px);
+  background-size: auto, 7px 7px;
+}
+
 .font-hand {
   font-family: 'Caveat', cursive;
 }
 
 .font-khmer-display {
   font-family: 'Moulpali', 'Noto Sans Khmer', serif;
+}
+
+.font-note {
+  font-family: 'Patrick Hand', 'Caveat', cursive;
 }
 
 .nav-link {
@@ -95,16 +99,28 @@
   background: linear-gradient(transparent 62%, rgba(217, 69, 127, 0.4) 62%);
 }
 
-.font-note {
-  font-family: 'Patrick Hand', 'Caveat', cursive;
-}
-
 ::selection {
   background: #D9457F;
   color: #F2E5C6;
 }
 
+.btn-press {
+  --press-shadow: #2A1D1A;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.btn-press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--press-shadow);
+}
+
+.btn-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--press-shadow);
+}
+
 .btn-solid {
+  --press-shadow: #D9457F;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -125,23 +141,7 @@
   transition: background-color 160ms ease;
 }
 
-.btn-press {
-  --press-shadow: #2A1D1A;
-  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
-}
-
-.btn-press:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--press-shadow);
-}
-
-.btn-press:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--press-shadow);
-}
-
 .txt-link:hover {
-  --press-shadow: #D9457F;
   background: #F2E5C6;
 }
 
