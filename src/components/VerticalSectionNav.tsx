@@ -6,10 +6,12 @@ import { allProjects } from '../data/projects'
 export interface SectionDef {
   id: string
   label: string
+  /** Scroll to the absolute page top instead of centering this section. */
+  scrollToTop?: boolean
 }
 
 const HOME_SECTIONS: SectionDef[] = [
-  { id: 'hero', label: 'Introduction' },
+  { id: 'hero', label: 'Introduction', scrollToTop: true },
   { id: 'about-preview', label: 'About' },
   { id: 'featured-projects', label: 'Featured Projects' },
   { id: 'contact', label: 'Get in Touch' },
@@ -20,8 +22,17 @@ const PROJECT_SECTIONS: SectionDef[] = allProjects.map((p) => ({
   label: p.title,
 }))
 
+const ABOUT_SECTIONS: SectionDef[] = [
+  { id: 'intro', label: 'Intro', scrollToTop: true },
+  { id: 'how', label: 'How I work' },
+  { id: 'path', label: 'Path' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'photos', label: 'Photos' },
+]
+
 const PAGE_SECTIONS: Record<string, SectionDef[]> = {
   '/': HOME_SECTIONS,
+  '/about': ABOUT_SECTIONS,
   '/projects': PROJECT_SECTIONS,
 }
 
