@@ -138,10 +138,12 @@ export function Home() {
             </span>
 
             <p className="font-hand mt-6 text-[clamp(22px,3vw,26px)] font-medium leading-[1.3] text-[#2A1D1A]">
-              I&apos;m a{' '}
-              <span className="highlight-pink">backend developer</span> in Phnom
-              Penh, finishing my degree this December. I&apos;m looking for an
-              internship or a junior role, remote or in person.
+              {noOrphan("I'm a")}
+              {'\u00A0'}
+              <span className="highlight-pink">{noOrphan('backend developer')}</span>{' '}
+              {noOrphan(
+                "in Phnom Penh, finishing my degree this December. I'm looking for an internship or a junior role, remote or in person.",
+              )}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-3">
