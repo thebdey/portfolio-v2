@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Camera, Database, Terminal } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import { noOrphan } from '../lib/noOrphan'
 import { FeaturedArtboard } from '../components/FeaturedArtboard'
 import { FloatingMark, HeroNameplate } from '../components/HeroDecorations'
 import { Polaroid } from '../components/Polaroid'
@@ -70,7 +71,7 @@ export function Home() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="mb-10 text-[14px] font-bold uppercase tracking-[0.28em] sm:mb-12 sm:text-[15px]"
         >
-          My name is
+          {noOrphan('My name is')}
         </motion.p>
         <HeroNameplate />
         <div className="relative mt-12 max-w-[720px] sm:mt-14">
@@ -110,7 +111,7 @@ export function Home() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
             className="font-hand text-balance text-[clamp(31px,3.6vw,42px)] font-bold leading-[1.12] text-[#2A1D1A]"
           >
-            I&apos;d rather plan the system than style the button.
+            {noOrphan("I'd rather plan the system than style the button.")}
           </motion.h2>
         </div>
       </section>
