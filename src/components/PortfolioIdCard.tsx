@@ -9,8 +9,6 @@ import { BrandFlower } from './BrandFlower'
 
 const STRIPES =
   'repeating-linear-gradient(135deg, #D9457F 0px, #D9457F 14px, #F2E5C6 14px, #F2E5C6 28px, #3E93A5 28px, #3E93A5 42px, #F2E5C6 42px, #F2E5C6 56px)'
-const PORTRAIT_STRIPES =
-  'repeating-linear-gradient(45deg, #3E93A5 0px, #3E93A5 10px, #5BA9B8 10px, #5BA9B8 20px)'
 
 /** Space reserved above the card for the lanyard. */
 const CARD_TOP_OFFSET = 128
@@ -54,7 +52,7 @@ const DETAILS = [
   { label: 'based in', value: 'Phnom Penh' },
   { label: 'studying', value: 'Software engineering, BELTEI' },
   { label: 'works at', value: 'MOSVY, Media Dept.' },
-  { label: 'status', value: 'Graduating Dec 2026' },
+  { label: 'status', value: 'Finishing early 2027' },
 ]
 
 type Point = { x: number; y: number; px: number; py: number; w: number }
@@ -694,18 +692,12 @@ export function PortfolioIdCard() {
             </div>
 
             <div className="p-[22px]">
-              <div
-                role="img"
-                aria-label="Illustrated portfolio ID portrait"
-                className="flex h-[240px] items-center justify-center border-2 border-[#2A1D1A]"
-                style={{ background: PORTRAIT_STRIPES }}
-              >
-                <div className="flex -rotate-3 flex-col items-center gap-2 border-2 border-[#2A1D1A] bg-[#F2E5C6] px-7 py-5 shadow-[4px_4px_0_#2A1D1A]">
-                  <BrandFlower size={58} />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
-                    thebdey
-                  </span>
-                </div>
+              <div className="relative h-[240px] overflow-hidden border-2 border-[#2A1D1A]">
+                <img
+                  src="/assets/profile/portfolio_card.webp"
+                  alt="Phal Chhoeunthebdey"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               </div>
 
               <p className="font-khmer-display mt-2.5 -rotate-3 text-center text-[52px] leading-[1.5] text-[#CB3A74]">
@@ -721,7 +713,7 @@ export function PortfolioIdCard() {
               <div className="mt-4 flex items-center gap-2.5">
                 <BrandFlower size={28} />
                 <span className="font-note text-[20px] leading-[1.1]">
-                  Open to internships and junior roles
+                  Available for work now, open to any role
                 </span>
               </div>
             </div>

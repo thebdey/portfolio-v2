@@ -3,37 +3,16 @@ import { noOrphan } from '../../lib/noOrphan'
 import { PortfolioIdCard } from '../PortfolioIdCard'
 import { CameraTile, Ring, Sparkle } from './Decorations'
 import { DraggableNote } from './DraggableNote'
-import { EASE_OUT, type ReduceMotion } from './motion'
+import { EASE_OUT } from './motion'
 
 const FIRST_PARAGRAPH =
-  "I'm a final-year software engineering student at BELTEI in Phnom Penh. I graduate this December and I'm looking for an internship or a junior backend role, remote or on site."
+  "I'm Phal Chhoeunthebdey. I'm a backend developer in Phnom Penh. I finish my software engineering degree at BELTEI in early 2027, and I'm available for work now."
 const SECOND_PARAGRAPH =
-  'I like the part of a project nobody sees: the data, the rules, how the pieces talk to each other.'
+  "Games came first. I found out game development was a real job when I was a kid, and I wanted to make one of my own. I couldn't code yet, so I made the visual parts instead: posters, visualizers, gaming montages. That pulled me into graphic design and visual effects. When I finished high school, I enrolled in software engineering at BELTEI, where I finally got into coding. C++ was the first language that clicked."
 const THIRD_PARAGRAPH =
-  "At the Media Department at MOSVY I take the photos and sort out the odd IT problem. That's where the report tool came from."
+  "At MOSVY I take photos and sort out the odd IT problem. That's where the report tool came from. I also like system design and MIS, and I'm learning to work with AI, mostly for the boring parts."
 
-const [firstBefore, firstAfter] = FIRST_PARAGRAPH.split('backend')
 const [thirdBefore, thirdAfter] = THIRD_PARAGRAPH.split(' and sort out')
-
-function HighlightSweep({ reduceMotion }: { reduceMotion: ReduceMotion }) {
-  return (
-    <motion.span
-      className="inline whitespace-nowrap px-1 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
-      style={{
-        backgroundImage:
-          'linear-gradient(rgba(242,229,198,0.95), rgba(242,229,198,0.95))',
-        backgroundPosition: 'left center',
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: '100% 100%',
-      }}
-      initial={reduceMotion ? false : { backgroundSize: '0% 100%' }}
-      animate={reduceMotion ? undefined : { backgroundSize: '100% 100%' }}
-      transition={{ duration: 0.5, delay: 0.25, ease: EASE_OUT }}
-    >
-      backend
-    </motion.span>
-  )
-}
 
 /** Two-column opening: headline, exact copy, and the hanging card. */
 export function Intro() {
@@ -97,7 +76,9 @@ export function Intro() {
               }}
             >
               <h1 className="font-hand m-0 origin-left -rotate-[1deg] text-[clamp(38px,4vw,52px)] font-bold leading-[1.1] [text-wrap:balance]">
-                {noOrphan("I'd rather plan the system than style the button.")}
+                {noOrphan(
+                  'I still want to make games. I just ended up on the backend first.',
+                )}
               </h1>
             </motion.div>
           </div>
@@ -129,9 +110,7 @@ export function Intro() {
                 ease: EASE_OUT,
               }}
             >
-              {noOrphan(firstBefore)}
-              <HighlightSweep reduceMotion={reduceMotion} />
-              {noOrphan(firstAfter)}
+              {noOrphan(FIRST_PARAGRAPH)}
             </motion.p>
 
             <motion.p

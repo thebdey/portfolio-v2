@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { ProjectCard } from '../components/ProjectCard'
 import { ProjectModal } from '../components/ProjectModal'
-import { Reveal } from '../components/Reveal'
 import { Squiggle } from '../components/Squiggle'
 import { noOrphan } from '../lib/noOrphan'
 import { allProjects, type ProjectItem } from '../data/projects'
@@ -11,7 +10,7 @@ import { allProjects, type ProjectItem } from '../data/projects'
 const HEADING_HIDDEN = { opacity: 0, scale: 1.06 }
 const HEADING_VISIBLE = { opacity: 1, scale: 1 }
 
-/** Projects page: the full editorial project list plus the in-progress placeholder. */
+/** Projects page: the full editorial project list. */
 export function Projects() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
   const reduceMotion = useReducedMotion()
@@ -81,7 +80,7 @@ export function Projects() {
         </h1>
         <Squiggle width={280} height={18} className="mt-2.5 h-auto w-[min(280px,80vw)]" />
         <p className="font-hand mt-5 max-w-[500px] text-[24px] font-medium leading-[1.25] text-[#2A1D1A] sm:text-[26px]">
-          {noOrphan('Five projects, with code and demos where I have them.')}
+          {noOrphan('Everything I built this year. The first three are the highlights.')}
         </p>
       </motion.div>
 
@@ -98,37 +97,6 @@ export function Projects() {
           />
         ))}
 
-        <Reveal className="h-full" delay={reduceMotion ? 0 : 0.12 + allProjects.length * 0.06}>
-          <article className="flex h-full" style={{ transform: 'rotate(0.6deg)' }}>
-            <div className="flex min-h-[320px] w-full flex-col items-center justify-center gap-3.5 border-[3px] border-dashed border-[#2A1D1A] p-6 text-center">
-              <svg
-                width="44"
-                height="44"
-                viewBox="0 0 44 44"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="22"
-                  cy="22"
-                  r="19"
-                  fill="none"
-                  stroke="#2A1D1A"
-                  strokeWidth="3"
-                  strokeDasharray="5 6"
-                />
-                <path
-                  d="M22 13 V31 M13 22 H31"
-                  stroke="#D9457F"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <h2 className="font-hand m-0 text-[34px] font-bold leading-[1.05]">
-                {noOrphan("next one's still cooking")}
-              </h2>
-            </div>
-          </article>
-        </Reveal>
       </div>
 
         <ProjectModal

@@ -1,9 +1,10 @@
 /**
  * About-page copy and media manifest.
  *
- * To add real photography later, drop images into `public/photos/` and set the
- * matching `src` below, e.g. `/photos/frame-01.jpg`. An empty `src` renders the
- * hatched placeholder, so the strip works before the files exist.
+ * To add real photography later, drop images into `public/assets/photography/`
+ * and set the matching `src` below, e.g. `/assets/photography/frame-01.jpg`.
+ * An empty `src` renders the hatched placeholder, so the strip works before
+ * the files exist.
  */
 export interface PhotoItem {
   src: string
@@ -15,52 +16,52 @@ export const photos: PhotoItem[] = [
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number one',
-    caption: 'caption for photo 1',
+    caption: 'photo 1',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number two',
-    caption: 'caption for photo 2',
+    caption: 'photo 2',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number three',
-    caption: 'caption for photo 3',
+    caption: 'photo 3',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number four',
-    caption: 'caption for photo 4',
+    caption: 'photo 4',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number five',
-    caption: 'caption for photo 5',
+    caption: 'photo 5',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number six',
-    caption: 'caption for photo 6',
+    caption: 'photo 6',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number seven',
-    caption: 'caption for photo 7',
+    caption: 'photo 7',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number eight',
-    caption: 'caption for photo 8',
+    caption: 'photo 8',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number nine',
-    caption: 'caption for photo 9',
+    caption: 'photo 9',
   },
   {
     src: '',
     alt: 'A frame from the Media Department at MOSVY, number ten',
-    caption: 'caption for photo 10',
+    caption: 'photo 10',
   },
 ]
 
@@ -82,15 +83,15 @@ export const howNotes: HowNote[] = [
   },
   {
     number: '02',
-    title: 'built for real use',
-    body: 'ReanEy and the MOSVY report tool both started from a real person with a real problem.',
+    title: 'build for real use',
+    body: 'I build for real situations. The report tool came from my job, and ReanEy came from a problem I kept hearing about.',
     rotate: 1.2,
     tape: 'rgba(217, 69, 127, 0.82)',
   },
   {
     number: '03',
-    title: 'keep it readable',
-    body: 'Clear names, small pieces, and a README that someone else can follow.',
+    title: 'finish before polish',
+    body: "I get pulled into design details. I'll redo a layout before I ship the page. That's why backend is my main job.",
     rotate: -0.8,
     tape: 'rgba(62, 147, 165, 0.85)',
   },
@@ -111,39 +112,48 @@ export interface PathStop {
 
 export const pathStops: PathStop[] = [
   {
-    year: '2024',
-    title: 'Started at BELTEI',
-    body: 'Software engineering (BIT-SE) in Phnom Penh.',
+    year: 'young',
+    title: 'games and design',
+    body: "I grew up on games and wanted to make them. I couldn't code yet, so I spent my teens on graphic design and visual effects: posters, visualizers, gaming montages.",
     stub: '#3E93A5',
     stubText: '#2A1D1A',
     side: 'left',
     marker: 'pink',
   },
   {
-    year: '2024',
-    title: 'Two team projects',
-    body: 'ReanEy and CamboBid. Concept and UI on one, UX and business logic on the other.',
+    year: '2023',
+    title: 'started at BELTEI',
+    body: 'Software engineering at BELTEI. My first real build was a school management system in C++.',
     stub: '#D9457F',
     stubText: '#F2E5C6',
     side: 'right',
     marker: 'pink',
   },
   {
-    year: '2025',
-    title: 'MOSVY report tool',
-    body: 'A solo build for the Media Department, used for the monthly report.',
+    year: 'Jul 2025',
+    title: 'started at MOSVY',
+    body: 'Media department. Photos at events, basic IT, and enough quiet days to work on my own projects.',
     stub: '#3E93A5',
     stubText: '#2A1D1A',
     side: 'left',
+    marker: 'pink',
+  },
+  {
+    year: '2026',
+    title: 'ReanEy + the report tool',
+    body: 'Idea, UI, and data for ReanEy with two teammates. A small local app that replaced Canva at my job.',
+    stub: '#D9457F',
+    stubText: '#F2E5C6',
+    side: 'right',
     marker: 'pink',
   },
   {
     year: 'Dec 2026',
-    title: 'Graduating',
-    body: 'Done with the degree and ready to start.',
-    stub: '#D9457F',
-    stubText: '#F2E5C6',
-    side: 'right',
+    title: 'finishing up',
+    body: "Final exam in December, state exam in January, ceremony around February. Then I'm done.",
+    stub: '#3E93A5',
+    stubText: '#2A1D1A',
+    side: 'left',
     marker: 'cream',
   },
 ]

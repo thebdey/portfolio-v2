@@ -28,7 +28,8 @@ const BOARD_SLOTS: BoardSlot[] = [
     project: featuredProjects[2],
     rotate: -0.7,
     pin: 'dark',
-    className: 'sm:mt-5 lg:mt-8',
+    className:
+      'sm:col-span-2 sm:mx-auto sm:mt-5 sm:w-full sm:max-w-[340px] lg:col-span-1 lg:mt-8 lg:max-w-none',
   },
 ]
 
@@ -46,13 +47,13 @@ function Pin({ color }: { color: 'pink' | 'teal' | 'dark' }) {
   )
 }
 
-/** Corkboard-inspired featured projects artboard with the three featured projects. */
+/** Corkboard-inspired artboard with the three featured projects. */
 export function FeaturedArtboard() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
 
   return (
     <>
-      <div className="mx-auto mt-12 w-full max-w-[980px] sm:mt-16">
+      <div className="mx-auto mt-12 w-full max-w-[1080px] sm:mt-16">
         <div className="corkboard-frame relative overflow-hidden rounded-[2px] border-[10px] border-[#6B4A2F] shadow-[0_10px_0_rgba(42,29,26,0.12),0_18px_40px_rgba(42,29,26,0.18)] sm:border-[14px]">
           <div className="corkboard-surface relative px-4 pb-7 pt-8 sm:px-7 sm:pb-9 sm:pt-10 lg:px-10 lg:pb-11">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 corkboard-grain" />
@@ -91,7 +92,7 @@ export function FeaturedArtboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:items-start sm:gap-5 lg:gap-7">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:items-start sm:gap-6 lg:grid-cols-3 lg:gap-7">
                 {BOARD_SLOTS.map((slot) => (
                   <div key={slot.project.id} className={`min-w-0 ${slot.className ?? ''}`}>
                     <div

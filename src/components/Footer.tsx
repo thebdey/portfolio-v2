@@ -98,7 +98,7 @@ export function Footer() {
                 hi,
                 <br />
                 {noOrphan(
-                  "I'm looking for an internship or a junior backend role. Write to me, I usually reply within a day.",
+                  "I'm available for work now and open to any role, backend preferred. Write to me, I usually reply within a day.",
                 )}
               </div>
               <div
@@ -134,8 +134,8 @@ export function Footer() {
                 </g>
               </svg>
 
-              <ContactLink label="󰇮" href="mailto:thebdey.dev@gmail.com">
-                thebdey.dev@gmail.com
+              <ContactLink label="󰇮" href="mailto:thebdeyr@gmail.com">
+                thebdeyr@gmail.com
               </ContactLink>
               <ContactLink label="" href="https://t.me/thebdey" external>
                 @thebdey

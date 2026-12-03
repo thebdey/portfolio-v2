@@ -111,26 +111,18 @@ export function Home() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
             className="font-hand text-balance text-[clamp(31px,3.6vw,42px)] font-bold leading-[1.12] text-[#2A1D1A]"
           >
-            {noOrphan("I'd rather plan the system than style the button.")}
+            {noOrphan('Games got me into code.')}
           </motion.h2>
         </div>
       </section>
 
       {/* Introduction */}
       <section id="about-preview" aria-labelledby="intro-heading" className="relative z-10 scroll-mt-24 px-4 pt-28 sm:px-8 sm:pt-40 lg:px-10 lg:pt-52">
-        <Reveal data-nav-anchor className="mx-auto grid w-full max-w-[1140px] grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)] items-center gap-x-3 sm:gap-x-6 lg:gap-x-10 xl:gap-x-14">
-          <div className="flex justify-center self-end pb-1 sm:pb-2 lg:pb-0 lg:pt-16">
-            <Polaroid
-              label="Photo 1"
-              caption={noOrphan('caption for photo 1')}
-              theme="teal"
-              rotate={-0.9}
-              tapeRotate={-0.7}
-              className="w-[clamp(108px,24vw,184px)] max-w-[184px]"
-            />
-          </div>
-
-          <div className="flex min-w-0 max-w-[560px] flex-col items-center justify-self-center px-1 text-center sm:px-2">
+        <Reveal
+          data-nav-anchor
+          className="mx-auto flex w-full max-w-[1140px] flex-col items-center gap-9 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)] sm:items-center sm:gap-x-6 lg:gap-x-10 xl:gap-x-14"
+        >
+          <div className="flex min-w-0 max-w-[560px] flex-col items-center justify-self-center px-1 text-center sm:col-start-2 sm:row-start-1 sm:px-2">
             <span
               id="intro-heading"
               className="font-hand inline-block -rotate-1 border-2 border-[#2A1D1A] px-3.5 pb-1 pt-0.5 text-[24px] font-bold leading-[1.1]"
@@ -143,7 +135,7 @@ export function Home() {
               {'\u00A0'}
               <span className="highlight-pink">{noOrphan('backend developer')}</span>{' '}
               {noOrphan(
-                "in Phnom Penh, finishing my degree this December. I'm looking for an internship or a junior role, remote or in person.",
+                "in Phnom Penh, finishing my degree in early 2027. I'm available for work now and open to any role, backend preferred.",
               )}
             </p>
 
@@ -217,15 +209,33 @@ export function Home() {
             </div>
           </div>
 
-          <div className="flex justify-center self-start -mt-6 sm:-mt-10 lg:-mt-20">
-            <Polaroid
-              label="Photo 2"
-              caption={noOrphan('caption for photo 2')}
-              theme="pink"
-              rotate={0.9}
-              tapeRotate={0.7}
-              className="w-[clamp(108px,24vw,184px)] max-w-[184px]"
-            />
+          <div className="flex items-start justify-center gap-7 sm:contents">
+            <div className="flex justify-center self-end pb-1 sm:col-start-1 sm:row-start-1 sm:pb-2 lg:pb-0 lg:pt-16">
+              <Polaroid
+                label="Photo 1"
+                caption={noOrphan('me, off duty')}
+                src="/assets/profile/polaroid.webp"
+                alt="Phal in a photo booth, hand in his hair"
+                theme="teal"
+                rotate={-0.9}
+                tapeRotate={-0.7}
+                className="w-[clamp(108px,24vw,184px)] max-w-[184px]"
+              />
+            </div>
+
+            <div className="mt-3 flex justify-center self-start sm:col-start-3 sm:row-start-1 sm:-mt-10 lg:-mt-20">
+              <Polaroid
+                label="Photo 2"
+                caption={noOrphan('my desk, most nights')}
+                src="/assets/profile/polaroid_2.webp"
+                alt="A monitor and laptop on a dark desk with code editor windows open, lit mechanical keyboard in front"
+                theme="pink"
+                rotate={0.9}
+                tapeRotate={0.7}
+                aspect="4 / 3"
+                className="w-[150px] max-w-[240px] md:w-[180px] lg:w-[240px]"
+              />
+            </div>
           </div>
         </Reveal>
       </section>
@@ -246,13 +256,12 @@ export function Home() {
             </h2>
             <Squiggle width={210} height={16} className="mt-1.5" />
             <p className="font-hand mt-4 text-[22px] font-medium leading-[1.2] text-[#2A1D1A] sm:text-[24px]">
-              {noOrphan('three picks. the rest are on')}
-              {'\u00A0'}
+              {noOrphan('three things I built this year. the rest are')}{' '}
               <Link
                 to="/projects"
                 className="txt-link border-b-2 border-[#2A1D1A]"
               >
-                {noOrphan('the projects page')}
+                {noOrphan('on the projects page')}
               </Link>
               .
             </p>
