@@ -118,8 +118,14 @@ function Ticket({
           isLeft ? 'md:col-start-1' : 'md:col-start-3'
         } md:row-start-1`}
       >
-        <div
-          className="group flex w-full max-w-[435px] border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[5px_5px_0_#2A1D1A]"
+        <motion.div
+          whileHover={
+            reduceMotion
+              ? undefined
+              : { y: -4, rotate: isLeft ? -0.5 : 0.5 }
+          }
+          transition={{ duration: 0.22, ease: EASE_OUT }}
+          className="relative flex w-full max-w-[435px] border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[5px_5px_0_#2A1D1A]"
           style={{ height: TICKET_HEIGHT }}
         >
           <motion.div
@@ -149,7 +155,7 @@ function Ticket({
               {noOrphan(stop.body)}
             </p>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </motion.li>
   )

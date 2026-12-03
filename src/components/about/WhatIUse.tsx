@@ -85,50 +85,56 @@ function LayerCard({
       {...riseIn(reduceMotion, index * 0.1, 26, 0.3)}
       className="relative"
     >
-      <div
-        className="relative flex flex-wrap items-center gap-x-[26px] gap-y-3 border-2 border-[#2A1D1A] bg-[#F2E5C6] px-[26px] py-[24px] shadow-[6px_6px_0_#2A1D1A]"
-        style={{ transform: `rotate(${layer.rotate}deg)`, paddingBottom: 20 }}
+      <motion.div
+        animate={{ rotate: layer.rotate }}
+        whileHover={
+          reduceMotion ? undefined : { rotate: 0, y: -4, scale: 1.005 }
+        }
+        transition={{ duration: 0.25, ease: EASE_OUT }}
+        className="relative border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[6px_6px_0_#2A1D1A]"
       >
-        <span
-          aria-hidden="true"
-          className="font-hand absolute right-4 top-2.5 text-[22px] font-bold opacity-45"
-        >
-          {layer.number}
-        </span>
-
-        <div className="flex w-[200px] max-w-full shrink-0 items-center gap-[14px]">
-          <motion.span
+        <div className="relative flex flex-wrap items-center gap-x-[26px] gap-y-3 px-[26px] pb-5 pt-[24px]">
+          <span
             aria-hidden="true"
-            className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A]"
-            style={{ backgroundColor: layer.tile }}
-            initial={{ rotate: -4 }}
-            animate={{ rotate: -4 }}
-            whileHover={reduceMotion ? undefined : { rotate: 4 }}
-            transition={{ duration: 0.3, ease: EASE_OUT }}
+            className="font-hand absolute right-4 top-2.5 text-[22px] font-bold opacity-45"
           >
-            <Icon size={26} strokeWidth={2} color="#2A1D1A" />
-          </motion.span>
-          <div>
-            <h3 className="font-hand m-0 text-[32px] font-bold leading-none">
-              {layer.title}
-            </h3>
-            <p className="mb-0 mt-[3px] text-[13px] font-medium opacity-80">
-              {noOrphan(layer.subtitle)}
-            </p>
+            {layer.number}
+          </span>
+
+          <div className="flex w-[200px] max-w-full shrink-0 items-center gap-[14px]">
+            <motion.span
+              aria-hidden="true"
+              className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A]"
+              style={{ backgroundColor: layer.tile }}
+              initial={{ rotate: -4 }}
+              animate={{ rotate: -4 }}
+              whileHover={reduceMotion ? undefined : { rotate: 4 }}
+              transition={{ duration: 0.3, ease: EASE_OUT }}
+            >
+              <Icon size={26} strokeWidth={2} color="#2A1D1A" />
+            </motion.span>
+            <div>
+              <h3 className="font-hand m-0 text-[32px] font-bold leading-none">
+                {layer.title}
+              </h3>
+              <p className="mb-0 mt-[3px] text-[13px] font-medium opacity-80">
+                {noOrphan(layer.subtitle)}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex min-w-0 flex-1 basis-[300px] flex-wrap items-center gap-4 pt-3 sm:gap-5">
+            {chips.map(({ chip, delayIndex }) => (
+              <Chip
+                key={chip.label}
+                chip={chip}
+                index={delayIndex}
+                reduceMotion={reduceMotion}
+              />
+            ))}
           </div>
         </div>
-
-        <div className="flex min-w-0 flex-1 basis-[300px] flex-wrap items-center gap-4 pt-3 sm:gap-5">
-          {chips.map(({ chip, delayIndex }) => (
-            <Chip
-              key={chip.label}
-              chip={chip}
-              index={delayIndex}
-              reduceMotion={reduceMotion}
-            />
-          ))}
-        </div>
-      </div>
+      </motion.div>
     </motion.div>
   )
 }

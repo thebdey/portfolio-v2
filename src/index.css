@@ -3,6 +3,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -33,23 +39,15 @@
   }
 }
 
-.cv-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #2A1D1A #F2E5C6;
+.cv-scroll,
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.cv-scroll::-webkit-scrollbar {
-  width: 14px;
-}
-
-.cv-scroll::-webkit-scrollbar-track {
-  background: #F2E5C6;
-  border-left: 3px solid #2A1D1A;
-}
-
-.cv-scroll::-webkit-scrollbar-thumb {
-  background: #2A1D1A;
-  border: 3px solid #F2E5C6;
+.cv-scroll::-webkit-scrollbar,
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
 }
 
 .paper-canvas {
