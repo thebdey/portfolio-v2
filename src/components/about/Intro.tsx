@@ -101,7 +101,7 @@ export function Intro() {
             className="mt-7 flex w-full max-w-[470px] flex-col gap-[18px]"
           >
             <motion.p
-              className="m-0 w-full text-[18px] font-medium leading-[1.7] text-[#2A1D1A]"
+              className="m-0 w-full text-[16px] font-medium leading-[1.7] text-[#2A1D1A] sm:text-[18px]"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{
@@ -114,7 +114,7 @@ export function Intro() {
             </motion.p>
 
             <motion.p
-              className="m-0 w-full text-[18px] font-medium leading-[1.7] text-[#2A1D1A]"
+              className="m-0 w-full text-[16px] font-medium leading-[1.7] text-[#2A1D1A] sm:text-[18px]"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{
@@ -127,7 +127,7 @@ export function Intro() {
             </motion.p>
 
             <motion.p
-              className="m-0 w-full text-[18px] font-medium leading-[1.7] text-[#2A1D1A]"
+              className="m-0 w-full text-[16px] font-medium leading-[1.7] text-[#2A1D1A] sm:text-[18px]"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{

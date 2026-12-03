@@ -123,7 +123,7 @@ function LayerCard({
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-1 basis-[300px] flex-wrap items-center gap-4 pt-3 sm:gap-5">
+          <div className="flex min-w-0 flex-1 basis-full flex-wrap items-center gap-4 pt-2 sm:basis-[300px] sm:gap-5 sm:pt-3">
             {chips.map(({ chip, delayIndex }) => (
               <Chip
                 key={chip.label}
@@ -180,7 +180,7 @@ export function WhatIUse() {
       id="stack"
       data-nav-anchor
       aria-labelledby="about-stack-heading"
-      className="relative z-10 px-5 pb-0 pt-36 sm:px-10 sm:pt-44 xl:pr-24"
+      className="relative z-10 px-5 pb-0 pt-24 sm:px-10 sm:pt-44 xl:pr-24"
     >
       <div className="mx-auto w-full max-w-[1000px]">
         <SectionHeading
@@ -233,7 +233,7 @@ export function WhatIUse() {
             className="mt-10"
           >
             <div
-              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0 border-2 border-dashed border-[#2A1D1A] bg-[rgba(242,229,198,0.35)] px-6 pb-2 pt-4"
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 border-2 border-dashed border-[#2A1D1A] bg-[rgba(242,229,198,0.35)] px-5 pb-4 pt-4 sm:gap-y-2 sm:px-6 sm:pb-3"
               style={{ transform: 'rotate(0.4deg)' }}
             >
               <span className="font-hand text-[28px] font-bold">

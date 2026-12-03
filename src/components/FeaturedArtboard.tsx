@@ -55,7 +55,7 @@ export function FeaturedArtboard() {
     <>
       <div className="mx-auto mt-12 w-full max-w-[1080px] sm:mt-16">
         <div className="corkboard-frame relative overflow-hidden rounded-[2px] border-[10px] border-[#6B4A2F] shadow-[0_10px_0_rgba(42,29,26,0.12),0_18px_40px_rgba(42,29,26,0.18)] sm:border-[14px]">
-          <div className="corkboard-surface relative px-4 pb-7 pt-8 sm:px-7 sm:pb-9 sm:pt-10 lg:px-10 lg:pb-11">
+          <div className="corkboard-surface relative px-3.5 pb-7 pt-8 sm:px-7 sm:pb-9 sm:pt-10 lg:px-10 lg:pb-11">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 corkboard-grain" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 corkboard-vignette" />
 

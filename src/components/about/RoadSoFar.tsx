@@ -71,19 +71,18 @@ function Ticket({
   return (
     <motion.li
       data-ticket
-      className="relative grid grid-cols-1 pl-10 md:grid-cols-[minmax(0,1fr)_70px_minmax(0,1fr)] md:pl-0"
-      style={{ minHeight: ROW_HEIGHT }}
+      className="relative grid min-h-[204px] grid-cols-1 pl-9 sm:pl-10 md:grid-cols-[minmax(0,1fr)_70px_minmax(0,1fr)] md:pl-0"
     >
       {/* Mobile rail marker and dotted join. */}
       <div
-        className="pointer-events-none absolute left-[6px] h-7 w-7 md:hidden"
+        className="pointer-events-none absolute left-[2px] h-7 w-7 sm:left-[6px] md:hidden"
         style={{ top: MARKER_TOP }}
       >
         <Marker stop={stop} index={index} reduceMotion={reduceMotion} />
       </div>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[36px] w-[24px] border-t-[3px] border-dotted border-[rgba(42,29,26,0.6)] md:hidden"
+        className="pointer-events-none absolute left-[30px] w-[14px] border-t-[3px] border-dotted border-[rgba(42,29,26,0.6)] sm:left-[36px] sm:w-[24px] md:hidden"
         style={{ top: MARKER_CENTER }}
       />
 
@@ -125,13 +124,12 @@ function Ticket({
               : { y: -4, rotate: isLeft ? -0.5 : 0.5 }
           }
           transition={{ duration: 0.22, ease: EASE_OUT }}
-          className="relative flex w-full max-w-[435px] border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[5px_5px_0_#2A1D1A]"
-          style={{ height: TICKET_HEIGHT }}
+          className="relative flex min-h-[170px] w-full max-w-[435px] border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[5px_5px_0_#2A1D1A]"
         >
           <motion.div
             whileHover={reduceMotion ? undefined : { x: 2 }}
             transition={{ duration: 0.25, ease: EASE_OUT }}
-            className={`font-hand relative flex w-[72px] shrink-0 flex-col items-center justify-center px-2 text-center text-[28px] font-bold leading-[0.95] md:w-[96px] md:text-[32px] ${
+            className={`font-hand relative flex w-[60px] shrink-0 flex-col items-center justify-center px-1.5 text-center text-[24px] font-bold leading-[0.95] sm:w-[72px] sm:px-2 sm:text-[28px] md:w-[96px] md:text-[32px] ${
               isLeft ? 'order-first md:order-last' : 'order-first'
             } ${stubBorder}`}
             style={{ backgroundColor: stop.stub, color: stop.stubText }}
@@ -144,7 +142,7 @@ function Ticket({
           </motion.div>
 
           <div
-            className={`flex min-w-0 flex-1 flex-col justify-center px-[22px] py-[18px] ${
+            className={`flex min-w-0 flex-1 flex-col justify-center px-3.5 py-3.5 sm:px-[22px] sm:py-[18px] ${
               isLeft ? 'order-last md:order-first' : 'order-last'
             }`}
           >
@@ -191,7 +189,7 @@ export function RoadSoFar() {
       id="path"
       data-nav-anchor
       aria-labelledby="about-path-heading"
-      className="relative z-10 px-5 pb-0 pt-36 sm:px-10 sm:pt-44 xl:pr-24"
+      className="relative z-10 px-5 pb-0 pt-24 sm:px-10 sm:pt-44 xl:pr-24"
     >
       <div className="mx-auto w-full max-w-[980px]">
         <SectionHeading
@@ -208,7 +206,7 @@ export function RoadSoFar() {
           {/* Rail draws forward as each stop is reached and ends at graduation. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[19px] w-1 md:left-1/2 md:-translate-x-1/2"
+            className="pointer-events-none absolute left-[15px] w-1 sm:left-[19px] md:left-1/2 md:-translate-x-1/2"
             style={{ top: MARKER_CENTER, bottom: RAIL_BOTTOM }}
           >
             <motion.div

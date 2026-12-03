@@ -39,12 +39,12 @@ export function Header() {
 
   return (
     <>
-      <header className="relative z-20 px-5 py-4 sm:px-10 sm:py-[18px]">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+      <header className="relative z-20 px-4 py-3.5 sm:px-10 sm:py-[18px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
           <Link
             to="/"
             onClick={handleSamePageTop('/')}
-            className="flex items-center gap-[9px] text-[17px] font-bold tracking-[0.02em] text-[#2A1D1A]"
+            className="flex min-h-[40px] items-center gap-[9px] text-[17px] font-bold tracking-[0.02em] text-[#2A1D1A] sm:min-h-0"
           >
             <BrandFlower size={26} />
             <span>thebdey</span>
@@ -52,14 +52,14 @@ export function Header() {
 
           <nav
             aria-label="Primary"
-            className="order-3 flex w-full items-center justify-center gap-5 text-[14px] sm:order-none sm:w-auto sm:gap-6"
+            className="order-3 flex w-full items-center justify-center gap-6 text-[14px] sm:order-none sm:w-auto"
           >
             <NavLink
               to="/"
               end
               onClick={handleSamePageTop('/')}
               className={({ isActive }) =>
-                `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
+                `nav-link inline-flex min-h-[40px] items-center px-1 sm:min-h-0 sm:px-0 ${isActive ? 'nav-link-active' : 'font-medium'}`
               }
             >
               Home
@@ -69,7 +69,7 @@ export function Header() {
               to="/about"
               onClick={handleSamePageTop('/about')}
               className={({ isActive }) =>
-                `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
+                `nav-link inline-flex min-h-[40px] items-center px-1 sm:min-h-0 sm:px-0 ${isActive ? 'nav-link-active' : 'font-medium'}`
               }
             >
               About
@@ -79,7 +79,7 @@ export function Header() {
               to="/projects"
               onClick={handleSamePageTop('/projects')}
               className={({ isActive }) =>
-                `nav-link ${isActive ? 'nav-link-active' : 'font-medium'}`
+                `nav-link inline-flex min-h-[40px] items-center px-1 sm:min-h-0 sm:px-0 ${isActive ? 'nav-link-active' : 'font-medium'}`
               }
             >
               Projects
@@ -93,7 +93,7 @@ export function Header() {
               aria-haspopup="dialog"
               aria-expanded={isResumeOpen}
               onClick={() => setIsResumeOpen(true)}
-              className="btn-press inline-flex shrink-0 items-center justify-center whitespace-nowrap border-2 border-[#2A1D1A] bg-[#F2E5C6] px-[12px] py-[7px] text-[14px] font-bold leading-none text-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A]"
+              className="btn-press inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap border-2 border-[#2A1D1A] bg-[#F2E5C6] px-2.5 py-[7px] text-[13px] font-bold leading-none text-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A] sm:min-h-0 sm:px-[12px] sm:text-[14px]"
             >
               Resume
             </button>

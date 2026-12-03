@@ -43,8 +43,8 @@ export function SectionHeading({
           size={sparkle.size ?? 30}
           className={`pointer-events-none absolute ${
             sparkle.side === 'left'
-              ? 'left-[-24px] sm:left-[-52px]'
-              : 'right-[-24px] sm:right-[-48px]'
+              ? 'left-0 sm:left-[-52px]'
+              : 'right-0 sm:right-[-48px]'
           }`}
           style={{ top: sparkle.top ?? 2 } as CSSProperties}
           reduceMotion={reduceMotion}
@@ -56,8 +56,8 @@ export function SectionHeading({
           size={ring.size ?? 24}
           className={`pointer-events-none absolute ${
             ring.side === 'left'
-              ? 'left-[-20px] sm:left-[-44px]'
-              : 'right-[-20px] sm:right-[-40px]'
+              ? 'left-1 sm:left-[-44px]'
+              : 'right-1 sm:right-[-40px]'
           }`}
           style={{ top: ring.top ?? -6 } as CSSProperties}
           reduceMotion={reduceMotion}
@@ -69,7 +69,7 @@ export function SectionHeading({
         id={id}
         data-nav-anchor
         {...fadeIn(reduceMotion, 0, 0.5)}
-        className="font-hand m-0 text-[clamp(46px,5.4vw,60px)] font-bold leading-none text-[#2A1D1A]"
+        className="font-hand m-0 text-[clamp(38px,9.5vw,60px)] font-bold leading-none text-[#2A1D1A]"
       >
         <span className="inline-block" style={{ transform: `rotate(${rotate}deg)` }}>
           {noOrphan(title)}
@@ -118,7 +118,7 @@ export function SectionHeading({
         <motion.p
           {...fadeIn(reduceMotion, 0.08, 0.5)}
           className="font-hand mt-3 max-w-[520px] font-medium leading-[1.2] text-[#2A1D1A] [text-wrap:balance]"
-          style={{ fontSize: subtitleSize }}
+          style={{ fontSize: `clamp(21px, 5.2vw, ${subtitleSize}px)` }}
         >
           {noOrphan(subtitle)}
         </motion.p>

@@ -63,7 +63,7 @@ export function Home() {
       <section
         id="hero"
         aria-labelledby="hero-name"
-        className="relative z-10 flex scroll-mt-24 flex-col items-center px-5 pb-28 pt-9 text-center sm:px-10 sm:pb-40 sm:pt-12"
+        className="relative z-10 flex scroll-mt-24 flex-col items-center px-5 pb-16 pt-7 text-center sm:px-10 sm:pb-40 sm:pt-12"
       >
         <motion.p
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
@@ -74,9 +74,9 @@ export function Home() {
           {noOrphan('My name is')}
         </motion.p>
         <HeroNameplate />
-        <div className="relative mt-12 max-w-[720px] sm:mt-14">
+        <div className="relative mt-12 max-w-[720px] px-3 sm:mt-14 sm:px-0">
           <FloatingMark
-            className="-left-5 -top-4 text-[#D9457F] sm:-left-8 sm:-top-5"
+            className="-left-2 -top-4 text-[#D9457F] sm:-left-8 sm:-top-5"
             initialRotate={-8}
             animate={{ y: [0, -3, 0], rotate: [-8, -2, -8] }}
             transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -86,7 +86,7 @@ export function Home() {
             </svg>
           </FloatingMark>
           <FloatingMark
-            className="-right-4 top-0 text-[#3E93A5] sm:-right-7 sm:-top-2"
+            className="-right-2 top-0 text-[#3E93A5] sm:-right-7 sm:-top-2"
             initialRotate={10}
             animate={{ y: [0, -2, 0], rotate: [10, 16, 10] }}
             transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
@@ -117,7 +117,7 @@ export function Home() {
       </section>
 
       {/* Introduction */}
-      <section id="about-preview" aria-labelledby="intro-heading" className="relative z-10 scroll-mt-24 px-4 pt-28 sm:px-8 sm:pt-40 lg:px-10 lg:pt-52">
+      <section id="about-preview" aria-labelledby="intro-heading" className="relative z-10 scroll-mt-24 px-4 pt-16 sm:px-8 sm:pt-40 lg:px-10 lg:pt-52">
         <Reveal
           data-nav-anchor
           className="mx-auto flex w-full max-w-[1140px] flex-col items-center gap-9 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)] sm:items-center sm:gap-x-6 lg:gap-x-10 xl:gap-x-14"
@@ -209,7 +209,7 @@ export function Home() {
             </div>
           </div>
 
-          <div className="flex items-start justify-center gap-7 sm:contents">
+          <div className="flex items-start justify-center gap-4 min-[380px]:gap-7 sm:contents">
             <div className="flex justify-center self-end pb-1 sm:col-start-1 sm:row-start-1 sm:pb-2 lg:pb-0 lg:pt-16">
               <Polaroid
                 label="Photo 1"
@@ -233,7 +233,7 @@ export function Home() {
                 rotate={0.9}
                 tapeRotate={0.7}
                 aspect="4 / 3"
-                className="w-[150px] max-w-[240px] md:w-[180px] lg:w-[240px]"
+                className="w-[136px] max-w-[240px] min-[380px]:w-[150px] md:w-[180px] lg:w-[240px]"
               />
             </div>
           </div>
@@ -244,7 +244,7 @@ export function Home() {
       <section
         id="featured-projects"
         aria-labelledby="featured-heading"
-        className="relative z-10 mt-40 scroll-mt-24 px-5 pb-32 sm:mt-56 sm:px-10 sm:pb-44 lg:mt-64 lg:pb-52"
+        className="relative z-10 mt-24 scroll-mt-24 px-5 pb-24 sm:mt-56 sm:px-10 sm:pb-44 lg:mt-64 lg:pb-52"
       >
         <div className="mx-auto flex max-w-[1040px] flex-col items-center">
           <Reveal className="flex flex-col items-center text-center">

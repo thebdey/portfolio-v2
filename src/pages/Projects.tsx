@@ -24,7 +24,7 @@ export function Projects() {
       <section
         id="projects"
         aria-labelledby="projects-heading"
-        className="relative z-10 flex scroll-mt-24 flex-1 flex-col items-center px-5 pb-20 pt-16 text-center sm:px-10 sm:pb-28 sm:pt-24 lg:pb-32"
+        className="relative z-10 flex scroll-mt-24 flex-1 flex-col items-center px-5 pb-20 pt-10 text-center sm:px-10 sm:pb-28 sm:pt-24 lg:pb-32"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#F2E5C6]/35" />
         <svg aria-hidden="true" className="pointer-events-none absolute bottom-10 left-[8%] hidden h-5 w-5 text-[#D9457F]/70 md:block" viewBox="0 0 24 24">
@@ -74,17 +74,17 @@ export function Projects() {
 
         <h1
           id="projects-heading"
-          className="font-hand -rotate-[1deg] text-[clamp(42px,13vw,52px)] font-bold leading-none text-[#2A1D1A] sm:text-[clamp(52px,7.5vw,86px)]"
+          className="font-hand -rotate-[1deg] text-[clamp(38px,11.5vw,52px)] font-bold leading-none text-[#2A1D1A] sm:text-[clamp(52px,7.5vw,86px)]"
         >
           {noOrphan('all the projects')}
         </h1>
         <Squiggle width={280} height={18} className="mt-2.5 h-auto w-[min(280px,80vw)]" />
-        <p className="font-hand mt-5 max-w-[500px] text-[24px] font-medium leading-[1.25] text-[#2A1D1A] sm:text-[26px]">
+        <p className="font-hand mt-5 max-w-[500px] text-[22px] font-medium leading-[1.25] text-[#2A1D1A] sm:text-[26px]">
           {noOrphan('Everything I built this year. The first three are the highlights.')}
         </p>
       </motion.div>
 
-      <div className="mt-24 grid w-full max-w-[1040px] grid-cols-1 items-stretch gap-x-8 gap-y-14 sm:mt-32 md:grid-cols-2 lg:mt-40 lg:grid-cols-3">
+      <div className="mt-14 grid w-full max-w-[1040px] grid-cols-1 items-stretch gap-x-8 gap-y-12 sm:mt-32 sm:gap-y-14 md:grid-cols-2 lg:mt-40 lg:grid-cols-3">
         {allProjects.map((project, index) => (
           <ProjectCard
             key={project.id}

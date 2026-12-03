@@ -45,7 +45,7 @@ function NoteCard({
         className="absolute -top-3.5 left-1/2 z-[2] h-6 w-[76px] -translate-x-1/2 -rotate-3"
         style={{ background: note.tape }}
       />
-      <div className="h-full border-2 border-[#2A1D1A] bg-[#F2E5C6] px-[26px] py-[30px] shadow-[6px_6px_0_#2A1D1A]">
+      <div className="h-full border-2 border-[#2A1D1A] bg-[#F2E5C6] px-5 py-6 shadow-[6px_6px_0_#2A1D1A] sm:px-[26px] sm:py-[30px]">
         <span className="font-hand text-[20px] font-bold opacity-65">
           {note.number}
         </span>
@@ -69,7 +69,7 @@ export function HowIWork() {
       id="how"
       data-nav-anchor
       aria-labelledby="about-how-heading"
-      className="relative z-10 px-5 pb-0 pt-36 sm:px-10 sm:pt-44 xl:pr-24"
+      className="relative z-10 px-5 pb-0 pt-24 sm:px-10 sm:pt-44 xl:pr-24"
     >
       <div className="mx-auto w-full max-w-[1040px]">
         <SectionHeading

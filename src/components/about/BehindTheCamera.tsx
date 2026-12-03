@@ -286,7 +286,7 @@ export function BehindTheCamera() {
       id="photos"
       data-nav-anchor
       aria-labelledby="about-photos-heading"
-      className="relative z-10 px-5 pb-[140px] pt-36 sm:px-10 sm:pt-44 xl:pr-24"
+      className="relative z-10 px-5 pb-20 pt-24 sm:px-10 sm:pb-[140px] sm:pt-44 xl:pr-24"
     >
       <div className="mx-auto w-full max-w-[1100px]">
         <SectionHeading

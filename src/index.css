@@ -122,8 +122,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 4px 16px;
+  min-height: 40px;
+  padding: 6px 14px;
   background: #2A1D1A;
   color: #F2E5C6;
   border: 2px solid #2A1D1A;
@@ -131,6 +131,14 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) {
+  .btn-solid {
+    min-height: 0;
+    height: 32px;
+    padding: 4px 16px;
+  }
 }
 
 .txt-link {
