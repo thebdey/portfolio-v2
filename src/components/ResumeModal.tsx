@@ -46,7 +46,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'also',
     color: 'cream',
-    skills: ['Linux (Fedora)', 'Telegram bots'],
+    skills: ['Linux (Fedora)'],
   },
 ]
 
@@ -67,35 +67,24 @@ interface ResumeProject {
 
 const RESUME_PROJECTS: ResumeProject[] = [
   {
-    title: 'ReanEy – AI Study Advisor (Prototype)',
+    title: 'ReanEy – Major Advisor',
     tag: 'Team',
-    subtitle: 'Founder & Project Lead · Team project (2 members)',
+    subtitle: 'Idea, UI, and data · Team of three · 2026',
     bullets: [
-      'I came up with the project idea to help Cambodian students choose suitable university majors.',
-      'I led the initial planning, UI design, and user flow.',
-      'I developed the first prototype using React, FastAPI, PostgreSQL, and Gemini AI.',
-      'I worked with one teammate to develop the project further.',
+      'I came up with the project idea to help Cambodian students choose a university major.',
+      'I designed the UI and collected the data the recommendations use.',
+      'I worked on the ML recommendations with the backend teammate.',
+      'I built the first prototype with React, FastAPI, PostgreSQL, and Gemini AI.',
     ],
   },
   {
-    title: 'CamboBid – Online Auction Platform',
-    tag: 'Team',
-    subtitle: 'Team project',
-    bullets: [
-      "I contributed to redesigning the platform's UI/UX.",
-      'I proposed the approach for managing user balances.',
-      'I designed and implemented an anti-sniping feature to extend auction time when bids are placed near the deadline.',
-    ],
-  },
-  {
-    title: 'Ministerial Chronicle – Activity Reports',
+    title: 'MOSVY Report Generator',
     tag: 'Solo',
-    subtitle: 'Personal / work-related project',
+    subtitle: 'Solo project · 2026 · Still in use',
     bullets: [
-      "I developed a web-based tool to document the minister's official events and activities.",
-      'I created magazine-style layouts with event summaries and photo galleries.',
-      'I added customizable cover pages and draft-saving functionality.',
-      'I implemented PDF export for generating activity reports.',
+      'I built a browser tool to replace Canva for event reports on slow office wifi.',
+      'It has fixed photo slots, page templates, draft saving, and PDF export.',
+      'I still use it at work.',
     ],
   },
 ]
@@ -143,25 +132,6 @@ function Chip({
     >
       {children}
     </span>
-  )
-}
-
-function PhoneIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#2A1D1A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="block flex-none"
-    >
-      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-    </svg>
   )
 }
 
@@ -392,7 +362,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
               <div className="flex items-center gap-3">
                 <a
                   href="/resume.pdf"
-                  download="Phal Chhoeunthebdey ★.pdf"
+                  download="Phal Chhoeunthebdey - Backend Developer.pdf"
                   aria-label="Download PDF"
                   className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] border-2 border-[#2A1D1A] bg-[#2A1D1A] px-4 py-[10px] text-[14px] font-bold text-[#F2E5C6] no-underline shadow-[4px_4px_0_#D9457F]"
                 >
@@ -429,14 +399,10 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                     Phal Chhoeunthebdey
                   </h2>
                   <div className="mt-[10px] text-[12px] font-bold uppercase tracking-[0.22em]">
-                    Software engineering student
+                    Backend developer
                   </div>
 
                   <div className="mt-4 flex max-w-[560px] flex-wrap gap-x-[22px] gap-y-2">
-                    <span className="flex items-center gap-[7px] whitespace-nowrap text-[13.5px] font-medium">
-                      <PhoneIcon />
-                      081 697 683
-                    </span>
                     <span className="flex items-center gap-[7px] whitespace-nowrap text-[13.5px] font-medium">
                       <MailIcon />
                       thebdeyr@gmail.com
@@ -453,30 +419,12 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                   >
                     <div className="absolute left-1/2 top-[-12px] z-[2] -ml-[38px] h-6 w-[76px] bg-[#D9457F] opacity-[0.92]" />
                     <div className="border-2 border-[#2A1D1A] bg-[#F2E5C6] p-[9px] pb-[22px] shadow-[5px_5px_0_#2A1D1A]">
-                      <div
-                        role="img"
-                        aria-label="Portrait placeholder"
-                        className="flex aspect-[4/6] w-full items-center justify-center border-2 border-[#2A1D1A] bg-[#E8D9B3]"
-                        style={{
-                          backgroundImage:
-                            'radial-gradient(rgba(42,29,26,0.12) 0.8px, transparent 1px)',
-                          backgroundSize: '6px 6px',
-                        }}
-                      >
-                        <svg
-                          width="54"
-                          height="54"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#2A1D1A"
-                          strokeWidth="1.3"
-                          strokeLinecap="round"
-                          opacity="0.35"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="8" r="4" />
-                          <path d="M4.5 20c1.4-4 4-6 7.5-6s6.1 2 7.5 6" />
-                        </svg>
+                      <div className="aspect-[4/6] w-full overflow-hidden border-2 border-[#2A1D1A]">
+                        <img
+                          src="/assets/profile/resume.webp"
+                          alt="Phal Chhoeunthebdey"
+                          className="h-full w-full object-cover"
+                        />
                       </div>
                     </div>
                   </div>
@@ -484,7 +432,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
 
                 <div className="grid grid-cols-1 gap-y-8 px-6 pb-10 pt-[42px] min-[900px]:grid-cols-[250px_minmax(0,1fr)] min-[900px]:gap-x-10 min-[900px]:gap-y-0 min-[900px]:px-12">
                   <div className="min-w-0">
-                    <CvHeading className="mb-[10px]">Education</CvHeading>
+                    <CvHeading className="mb-[10px]">education</CvHeading>
                     <div className="text-[15px] font-bold leading-[1.3]">
                       Bachelor&apos;s Degree in Software Engineering
                     </div>
@@ -492,7 +440,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                       BELTEI International University
                     </div>
                     <div className="mt-[3px] text-[11px] font-bold tracking-[0.12em] text-[#B02B65]">
-                      2023 – PRESENT · YEAR 4
+                      2023 – 2027 · EXPECTED
                     </div>
 
                     <div className="mt-[14px] text-[15px] font-bold leading-[1.3]">
@@ -505,7 +453,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                       2017 – 2023
                     </div>
 
-                    <CvHeading className="mb-[10px] mt-[30px]">Skills</CvHeading>
+                    <CvHeading className="mb-[10px] mt-[30px]">skills</CvHeading>
                     {SKILL_GROUPS.map((group) => (
                       <div key={group.title}>
                         <div className="font-hand mb-[5px] mt-[10px] text-[21px] font-bold leading-none text-[#B02B65]">
@@ -525,7 +473,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                     </div>
 
                     <CvHeading className="mb-[8px] mt-[26px]">
-                      Soft skills
+                      soft skills
                     </CvHeading>
                     <div className="text-[13.5px] font-medium leading-[1.7]">
                       {SOFT_SKILLS.map((skill, index) => (
@@ -537,7 +485,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                     </div>
 
                     <CvHeading className="mb-[8px] mt-[26px]">
-                      Languages
+                      languages
                     </CvHeading>
                     <div className="flex justify-between border-b-[1.5px] border-dashed border-[rgba(42,29,26,0.45)] px-0 py-1 text-[13.5px] font-medium">
                       <span>Khmer</span>
@@ -550,18 +498,18 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                   </div>
 
                   <div className="relative min-w-0 border-t-2 border-dashed border-[rgba(42,29,26,0.5)] pt-8 min-[900px]:border-l-2 min-[900px]:border-t-0 min-[900px]:pl-9 min-[900px]:pt-0">
-                    <CvHeading className="mb-[10px]">Career summary</CvHeading>
+                    <CvHeading className="mb-[10px]">career summary</CvHeading>
                     <p className="m-0 text-[14px] font-medium leading-[1.7]">
-                      I am a fourth-year Software Engineering student interested in
-                      software and web development. I have knowledge of several
-                      programming languages and web technologies. I currently work at
-                      MOSVY, mainly handling photography and basic IT&nbsp;support. I am
-                      eager to improve my skills and gain more experience in
-                      software&nbsp;development.
+                      I&apos;m a software engineering student at BELTEI, finishing in
+                      early 2027. I spend most of my time on backend work: data,
+                      rules, APIs, and the parts that make everything else run. Right
+                      now I work at MOSVY in the media department, taking photos and
+                      handling basic IT. I built a report tool there that&apos;s still
+                      in use.
                     </p>
 
                     <CvHeading className="mb-[10px] mt-[30px]">
-                      Work experience
+                      work experience
                     </CvHeading>
                     <div>
                       <div className="flex items-baseline justify-between gap-3">
@@ -569,7 +517,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                           Photographer &amp; IT Support Assistant
                         </div>
                         <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.14em] text-[#B02B65]">
-                          Jan 2025 – present
+                          Jul 2025 – present
                         </span>
                       </div>
                       <div className="mt-[2px] text-[13px] font-medium opacity-80">
@@ -587,7 +535,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                       </ul>
                     </div>
 
-                    <CvHeading className="mb-[10px] mt-[30px]">Projects</CvHeading>
+                    <CvHeading className="mb-[10px] mt-[30px]">projects</CvHeading>
                     {RESUME_PROJECTS.map((project, index) => (
                       <div
                         key={project.title}
