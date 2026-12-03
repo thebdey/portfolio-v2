@@ -346,12 +346,12 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                 ? { duration: 0.01 }
                 : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
             }
-            className="relative z-[2] flex h-[834px] max-h-[calc(100dvh-32px)] w-[966px] max-w-[calc(100%-48px)] flex-col overflow-hidden border-[3px] border-[#2A1D1A] bg-[#EBD42C] leading-[normal] shadow-[10px_10px_0_#2A1D1A] outline-none sm:max-h-[calc(100dvh-48px)]"
+            className="relative z-[2] flex h-[834px] max-h-[calc(100dvh-24px)] w-[966px] max-w-[calc(100%-24px)] flex-col overflow-hidden border-[3px] border-[#2A1D1A] bg-[#EBD42C] leading-[normal] shadow-[10px_10px_0_#2A1D1A] outline-none sm:max-h-[calc(100dvh-48px)] sm:max-w-[calc(100%-48px)]"
           >
-            <div className="flex flex-none items-center justify-between gap-4 border-b-[3px] border-[#2A1D1A] bg-[#F2E5C6] px-[18px] py-3">
+            <div className="flex flex-none items-center justify-between gap-3 border-b-[3px] border-[#2A1D1A] bg-[#F2E5C6] px-3.5 py-2.5 sm:gap-4 sm:px-[18px] sm:py-3">
               <div className="flex items-center gap-[10px]">
                 <BrandFlower size={28} />
-                <span className="font-hand text-[30px] font-bold leading-none">
+                <span className="font-hand text-[26px] font-bold leading-none sm:text-[30px]">
                   resume
                 </span>
                 <span className="hidden text-[12px] font-medium opacity-70 sm:inline">
@@ -359,12 +359,12 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
                 <a
                   href="/resume.pdf"
                   download="Phal Chhoeunthebdey - Backend Developer.pdf"
                   aria-label="Download PDF"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] border-2 border-[#2A1D1A] bg-[#2A1D1A] px-4 py-[10px] text-[14px] font-bold text-[#F2E5C6] no-underline shadow-[4px_4px_0_#D9457F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] border-2 border-[#2A1D1A] bg-[#2A1D1A] px-3.5 py-2 text-[14px] font-bold text-[#F2E5C6] no-underline shadow-[4px_4px_0_#D9457F] sm:px-4 sm:py-[10px]"
                 >
                   <DownloadIcon />
                   <span className="hidden min-[420px]:inline">Download PDF</span>
@@ -375,7 +375,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume"
-                  className="flex h-[42px] w-[42px] items-center justify-center rounded-[6px] border-2 border-[#2A1D1A] bg-[#F2E5C6] p-0 shadow-[3px_3px_0_#2A1D1A]"
+                  className="flex h-11 w-11 items-center justify-center rounded-[6px] border-2 border-[#2A1D1A] bg-[#F2E5C6] p-0 shadow-[3px_3px_0_#2A1D1A]"
                 >
                   <CloseIcon />
                 </button>
@@ -403,11 +403,11 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                   </div>
 
                   <div className="mt-4 flex max-w-[560px] flex-wrap gap-x-[22px] gap-y-2">
-                    <span className="flex items-center gap-[7px] whitespace-nowrap text-[13.5px] font-medium">
+                    <span className="flex min-w-0 items-center gap-[7px] break-all text-[13.5px] font-medium sm:break-normal sm:whitespace-nowrap">
                       <MailIcon />
                       thebdeyr@gmail.com
                     </span>
-                    <span className="flex items-center gap-[7px] whitespace-nowrap text-[13.5px] font-medium">
+                    <span className="flex min-w-0 items-center gap-[7px] text-[13.5px] font-medium sm:whitespace-nowrap">
                       <PinIcon />
                       Areyksat, Lvea Em, Kandal
                     </span>
@@ -512,7 +512,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                       work experience
                     </CvHeading>
                     <div>
-                      <div className="flex items-baseline justify-between gap-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                         <div className="text-[17px] font-bold leading-[1.25]">
                           Photographer &amp; IT Support Assistant
                         </div>
@@ -541,7 +541,7 @@ export function ResumeModal({ open, onClose, returnFocusRef }: ResumeModalProps)
                         key={project.title}
                         className={index === 0 ? '' : 'mt-[22px]'}
                       >
-                        <div className="flex items-baseline justify-between gap-3">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                           <div className="text-[17px] font-bold leading-[1.25]">
                             {project.title}
                           </div>
