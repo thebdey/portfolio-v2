@@ -172,13 +172,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center border-2 border-[#2A1D1A] bg-[#F2E5C6] text-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A] transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#2A1D1A] sm:right-4 sm:top-4"
+              className="absolute right-3 top-3 z-20 inline-flex h-11 w-11 items-center justify-center border-2 border-[#2A1D1A] bg-[#F2E5C6] text-[#2A1D1A] shadow-[3px_3px_0_#2A1D1A] transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#2A1D1A] sm:right-4 sm:top-4"
             >
               <X size={18} strokeWidth={2.4} />
             </button>
 
             <div className="relative grid gap-0 md:h-full md:min-h-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:grid-rows-[minmax(0,1fr)]">
-                <div className="border-b-2 border-[#2A1D1A] p-5 sm:p-6 md:flex md:min-h-0 md:flex-col md:border-b-0 md:border-r-2">
+                <div className="border-b-2 border-[#2A1D1A] p-5 pt-16 sm:p-6 sm:pt-16 md:flex md:min-h-0 md:flex-col md:border-b-0 md:border-r-2 md:pt-6">
                   {screenshots.length ? (
                     <div
                       role="region"
@@ -230,12 +230,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </p>
                   <h2
                     id={titleId}
-                    className="font-hand mt-2 text-[clamp(38px,5vw,52px)] font-bold leading-[0.95] text-[#2A1D1A]"
+                    className="font-hand mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[clamp(32px,7vw,52px)] font-bold leading-[0.95] text-[#2A1D1A]"
                   >
-                    {details.title}
+                    <span>{details.title}</span>
                     <ProjectStatusTag
                       status={details.status}
-                      className="relative -top-[3px] ml-5 px-2.5 py-[3px] text-[11px]"
+                      className="relative -top-[1px] px-2.5 py-[3px] text-[11px]"
                     />
                   </h2>
                   <p className="mt-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#2A1D1A]">
@@ -282,7 +282,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                           href={link.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="txt-link text-[14px] font-bold"
+                          className="txt-link inline-flex min-h-[36px] items-center text-[14px] font-bold sm:min-h-0"
                         >
                           {link.label}
                         </a>

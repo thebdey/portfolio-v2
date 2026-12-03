@@ -179,14 +179,14 @@ export function ProjectCard({
             }`}
           >
             <TitleTag
-              className={`font-hand m-0 font-bold leading-none ${
-                isHome ? 'text-[26px] sm:text-[28px]' : 'text-[36px]'
+              className={`font-hand m-0 flex flex-wrap items-center gap-x-3 gap-y-1 font-bold leading-none ${
+                isHome ? 'text-[26px] sm:text-[28px]' : 'text-[32px] sm:text-[36px]'
               }`}
             >
-              {project.title}
+              <span>{project.title}</span>
               <ProjectStatusTag
                 status={project.status}
-                className={`relative -top-[2px] ml-4 text-[11px] ${
+                className={`relative -top-[1px] text-[11px] ${
                   isHome ? 'px-2 py-[2px]' : 'px-2.5 py-[3px]'
                 }`}
               />
@@ -249,7 +249,7 @@ export function ProjectCard({
                   target="_blank"
                   rel="noreferrer"
                   onClick={(event) => event.stopPropagation()}
-                  className="txt-link text-[13px] font-bold"
+                  className="txt-link inline-flex min-h-[36px] items-center text-[13px] font-bold sm:min-h-0"
                 >
                   {link.label}
                 </a>
