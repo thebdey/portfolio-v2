@@ -1,8 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { KhmerOrnament } from './KhmerOrnament'
+import { ProjectStatusTag } from './ProjectStatusTag'
 import { noOrphan } from '../lib/noOrphan'
 import { STRIPE_BACKGROUNDS, TAG_RADII, TAPE_BACKGROUNDS } from '../data/patterns'
-import type { ProjectItem } from '../data/projects'
+import { getFullProject, type ProjectItem } from '../data/projects'
 
 /** Stable motion targets so re-renders (e.g. opening the modal) never replay entrances. */
 const FADE_UP_HIDDEN = { opacity: 0, y: 18 }
@@ -35,6 +36,7 @@ export function ProjectCard({
   const reduceMotion = useReducedMotion()
   const stripe = STRIPE_BACKGROUNDS[project.stripeTheme]
   const tape = TAPE_BACKGROUNDS[project.tapeColor]
+  const screenshotPreview = getFullProject(project).screenshots?.[0]
   const isHome = variant === 'home'
   const TitleTag = isHome ? 'h3' : 'h2'
   const interactive = Boolean(onSelect)
@@ -132,7 +134,7 @@ export function ProjectCard({
           <div
             role="img"
             aria-label={project.screenshotAriaLabel}
-            className={`project-card-media relative flex items-center justify-center border-b-2 border-[#2A1D1A] text-[11px] font-bold uppercase tracking-[0.18em] ${
+            className={`project-card-media relative flex items-center justify-center overflow-hidden border-b-2 border-[#2A1D1A] text-[11px] font-bold uppercase tracking-[0.18em] ${
               isHome ? 'h-[112px] sm:h-[122px]' : 'aspect-[16/10]'
             }`}
             style={{
@@ -140,6 +142,15 @@ export function ProjectCard({
               color: stripe.textColor,
             }}
           >
+            {screenshotPreview && (
+              <img
+                src={screenshotPreview}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full bg-[#F2E5C6] object-contain"
+              />
+            )}
             {isHome && (
               <>
                 <KhmerOrnament className="absolute left-2 top-2 h-5 w-5 text-[#2A1D1A]/30" />
@@ -157,7 +168,9 @@ export function ProjectCard({
             >
               {project.number}
             </span>
-            <span className="relative z-[1]">Screenshot</span>
+            {!screenshotPreview && (
+              <span className="relative z-[1]">Screenshot</span>
+            )}
           </div>
 
           <div
@@ -171,6 +184,12 @@ export function ProjectCard({
               }`}
             >
               {project.title}
+              <ProjectStatusTag
+                status={project.status}
+                className={`relative -top-[2px] ml-4 text-[11px] ${
+                  isHome ? 'px-2 py-[2px]' : 'px-2.5 py-[3px]'
+                }`}
+              />
             </TitleTag>
 
             <div

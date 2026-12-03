@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { KhmerOrnament } from './KhmerOrnament'
+import { ProjectStatusTag } from './ProjectStatusTag'
 import { noOrphan } from '../lib/noOrphan'
 import { STRIPE_BACKGROUNDS, TAG_RADII } from '../data/patterns'
 import { getFullProject, type ProjectItem } from '../data/projects'
@@ -29,6 +30,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const titleId = useId()
 
   const details = project ? getFullProject(project) : null
+  const screenshots = details?.screenshots ?? []
   const stripe = details ? STRIPE_BACKGROUNDS[details.stripeTheme] : null
 
   useEffect(() => {
@@ -158,7 +160,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ? { duration: 0.01 }
                 : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
-            className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[880px] overflow-y-auto border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[8px_8px_0_#2A1D1A] outline-none sm:max-h-[calc(100dvh-3rem)]"
+            className="scrollbar-hidden relative h-[calc(100dvh-1.5rem)] w-full max-w-[880px] overflow-y-auto border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[8px_8px_0_#2A1D1A] outline-none sm:h-[calc(100dvh-3rem)] md:h-[min(820px,calc(100dvh-3rem))] md:overflow-hidden"
           >
             <div
               aria-hidden="true"
@@ -175,26 +177,54 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <X size={18} strokeWidth={2.4} />
             </button>
 
-            <div className="relative grid gap-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-                <div className="border-b-2 border-[#2A1D1A] p-5 sm:p-6 md:border-b-0 md:border-r-2">
-                  <div
-                    role="img"
-                    aria-label={details.screenshotAriaLabel}
-                    className="relative flex min-h-[220px] items-center justify-center border-2 border-[#2A1D1A] text-[12px] font-bold uppercase tracking-[0.18em] sm:min-h-[280px]"
-                    style={{ background: stripe.background, color: stripe.textColor }}
-                  >
-                    <KhmerOrnament className="absolute left-3 top-3 h-7 w-7 text-[#2A1D1A]/35" />
-                    <KhmerOrnament className="absolute right-3 top-3 h-7 w-7 -scale-x-100 text-[#2A1D1A]/35" />
-                    <KhmerOrnament className="absolute bottom-3 left-3 h-7 w-7 -scale-y-100 text-[#2A1D1A]/25" />
-                    <KhmerOrnament className="absolute bottom-3 right-3 h-7 w-7 scale-x-[-1] scale-y-[-1] text-[#2A1D1A]/25" />
-                    <span className="font-hand absolute left-3 top-3 border-2 border-[#2A1D1A] bg-[#F2E5C6] px-2.5 py-0.5 text-[22px] font-normal leading-none tracking-normal text-[#2A1D1A]">
-                      {details.number}
-                    </span>
-                    <span className="relative z-[1]">Screenshot</span>
-                  </div>
+            <div className="relative grid gap-0 md:h-full md:min-h-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:grid-rows-[minmax(0,1fr)]">
+                <div className="border-b-2 border-[#2A1D1A] p-5 sm:p-6 md:flex md:min-h-0 md:flex-col md:border-b-0 md:border-r-2">
+                  {screenshots.length ? (
+                    <div
+                      role="region"
+                      aria-label={details.screenshotAriaLabel}
+                      tabIndex={0}
+                      className="scrollbar-hidden max-h-[42dvh] space-y-4 overflow-y-auto overscroll-contain pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A1D1A] sm:max-h-[48dvh] md:max-h-none md:min-h-0 md:flex-1"
+                    >
+                      {screenshots.map((screenshot, index) => (
+                        <figure
+                          key={screenshot}
+                          className="overflow-hidden border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[3px_3px_0_#2A1D1A]"
+                        >
+                          <img
+                            src={screenshot}
+                            alt={`${details.title} screenshot ${index + 1}`}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            className="block h-auto w-full"
+                          />
+                          <figcaption className="border-t-2 border-[#2A1D1A] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#2A1D1A]/75">
+                            screenshot {String(index + 1).padStart(2, '0')} /{' '}
+                            {String(screenshots.length).padStart(2, '0')}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label={details.screenshotAriaLabel}
+                      className="relative flex min-h-[220px] items-center justify-center border-2 border-[#2A1D1A] text-[12px] font-bold uppercase tracking-[0.18em] sm:min-h-[280px]"
+                      style={{ background: stripe.background, color: stripe.textColor }}
+                    >
+                      <KhmerOrnament className="absolute left-3 top-3 h-7 w-7 text-[#2A1D1A]/35" />
+                      <KhmerOrnament className="absolute right-3 top-3 h-7 w-7 -scale-x-100 text-[#2A1D1A]/35" />
+                      <KhmerOrnament className="absolute bottom-3 left-3 h-7 w-7 -scale-y-100 text-[#2A1D1A]/25" />
+                      <KhmerOrnament className="absolute bottom-3 right-3 h-7 w-7 scale-x-[-1] scale-y-[-1] text-[#2A1D1A]/25" />
+                      <span className="font-hand absolute left-3 top-3 border-2 border-[#2A1D1A] bg-[#F2E5C6] px-2.5 py-0.5 text-[22px] font-normal leading-none tracking-normal text-[#2A1D1A]">
+                        {details.number}
+                      </span>
+                      <span className="relative z-[1]">Screenshot</span>
+                    </div>
+                  )}
                 </div>
 
-                <div className="p-5 sm:p-6 md:p-7">
+                <div className="scrollbar-hidden p-5 sm:p-6 md:min-h-0 md:overflow-y-auto md:p-7">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#2A1D1A]/75">
                     Project {details.number}
                   </p>
@@ -203,6 +233,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     className="font-hand mt-2 text-[clamp(38px,5vw,52px)] font-bold leading-[0.95] text-[#2A1D1A]"
                   >
                     {details.title}
+                    <ProjectStatusTag
+                      status={details.status}
+                      className="relative -top-[3px] ml-5 px-2.5 py-[3px] text-[11px]"
+                    />
                   </h2>
                   <p className="mt-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#2A1D1A]">
                     {details.subtitle}
