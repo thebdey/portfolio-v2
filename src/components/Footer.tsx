@@ -137,8 +137,8 @@ export function Footer() {
               <ContactLink label="󰇮" href="mailto:thebdeyr@gmail.com">
                 thebdeyr@gmail.com
               </ContactLink>
-              <ContactLink label="" href="https://t.me/thebdey" external>
-                @thebdey
+              <ContactLink label="" href="https://t.me/thebdeyy" external>
+                @thebdeyy
               </ContactLink>
               <ContactLink label="" href="https://github.com/thebdeyy" external>
                 github.com/thebdeyy
