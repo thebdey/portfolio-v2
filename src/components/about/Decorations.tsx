@@ -112,31 +112,6 @@ export function Ring({
   )
 }
 
-/** The cream camera tile tucked into the MOSVY sentence. */
-export function CameraTile() {
-  return (
-    <span
-      aria-hidden="true"
-      data-camera-tile
-      className="mx-1 mb-[3px] inline-flex h-[26px] w-[26px] -rotate-6 items-center justify-center border-2 border-[#2A1D1A] bg-[#F2E5C6] shadow-[2px_2px_0_#2A1D1A]"
-    >
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#2A1D1A"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
-        <circle cx="12" cy="13" r="3.5" />
-      </svg>
-    </span>
-  )
-}
-
 /** Short hand-drawn arrow that points from the note back to the ID card. */
 export function ArrowToCard({
   className,

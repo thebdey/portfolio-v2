@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { noOrphan } from '../../lib/noOrphan'
 import { PortfolioIdCard } from '../PortfolioIdCard'
-import { CameraTile, Ring, Sparkle } from './Decorations'
+import { Ring, Sparkle } from './Decorations'
 import { DraggableNote } from './DraggableNote'
 import { EASE_OUT } from './motion'
 
