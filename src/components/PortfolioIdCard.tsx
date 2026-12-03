@@ -124,6 +124,11 @@ export function PortfolioIdCard() {
   const constraintsRef = useRef<Constraint[]>([])
   const geometryRef = useRef<Geometry | null>(null)
   const dragRef = useRef<DragState | null>(null)
+  const pendingTouchRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+  } | null>(null)
   const suppressClickRef = useRef(false)
   const rafRef = useRef(0)
   const runningRef = useRef(false)
@@ -441,10 +446,19 @@ export function PortfolioIdCard() {
     }
   }
 
-  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (reduceMotion || event.button !== 0 || !pointsRef.current.length) return
-    event.preventDefault()
-    const point = localPoint(event)
+  const startDragAt = (
+    pointerId: number,
+    clientX: number,
+    clientY: number,
+    startX: number,
+    startY: number,
+    target: HTMLDivElement,
+  ) => {
+    const rect = figureRef.current?.getBoundingClientRect()
+    const point = {
+      x: clientX - (rect?.left ?? 0),
+      y: clientY - (rect?.top ?? 0),
+    }
     const [topLeft, topRight, , bottomLeft] = corners()
     const ux = topRight.x - topLeft.x
     const uy = topRight.y - topLeft.y
@@ -460,21 +474,65 @@ export function PortfolioIdCard() {
       v: clamp((rx * vx + ry * vy) / (geometry.height * geometry.height), 0, 1),
       x: point.x,
       y: point.y,
-      startX: event.clientX,
-      startY: event.clientY,
-      moved: 0,
-      pointerId: event.pointerId,
+      startX,
+      startY,
+      moved: Math.hypot(clientX - startX, clientY - startY),
+      pointerId,
     }
     suppressClickRef.current = false
     try {
-      event.currentTarget.setPointerCapture(event.pointerId)
+      target.setPointerCapture(pointerId)
     } catch {
       // Synthetic pointers can refuse capture; bubbling still tracks the drag.
     }
     wake()
   }
 
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (
+      reduceMotion ||
+      (event.pointerType === 'mouse' && event.button !== 0) ||
+      !pointsRef.current.length
+    ) {
+      return
+    }
+    if (event.pointerType === 'touch') {
+      pendingTouchRef.current = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+      }
+      return
+    }
+    event.preventDefault()
+    startDragAt(
+      event.pointerId,
+      event.clientX,
+      event.clientY,
+      event.clientX,
+      event.clientY,
+      event.currentTarget,
+    )
+  }
+
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const pending = pendingTouchRef.current
+    if (pending && pending.pointerId === event.pointerId) {
+      const dx = event.clientX - pending.startX
+      const dy = event.clientY - pending.startY
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return
+      pendingTouchRef.current = null
+      if (Math.abs(dy) >= Math.abs(dx)) return
+      startDragAt(
+        event.pointerId,
+        event.clientX,
+        event.clientY,
+        pending.startX,
+        pending.startY,
+        event.currentTarget,
+      )
+    }
+
     const drag = dragRef.current
     if (!drag || drag.pointerId !== event.pointerId) return
     const point = localPoint(event)
@@ -487,6 +545,9 @@ export function PortfolioIdCard() {
   }
 
   const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (pendingTouchRef.current?.pointerId === event.pointerId) {
+      pendingTouchRef.current = null
+    }
     const drag = dragRef.current
     if (!drag || drag.pointerId !== event.pointerId) return
     const wasDrag = drag.moved >= DRAG_THRESHOLD
@@ -675,7 +736,7 @@ export function PortfolioIdCard() {
           style={{
             transform: `translateY(${CARD_TOP_OFFSET}px)`,
             transformOrigin: '0 0',
-            touchAction: 'none',
+            touchAction: 'pan-y',
           }}
         >
           <div className="relative border-[3px] border-[#2A1D1A] bg-[#F2E5C6] shadow-[8px_8px_0_#2A1D1A]">
@@ -684,15 +745,15 @@ export function PortfolioIdCard() {
               className="absolute left-1/2 top-3 z-[2] h-[14px] w-[68px] -translate-x-1/2 rounded-full border-2 border-[#2A1D1A] bg-[#EBD42C] shadow-[inset_2px_2px_0_rgba(0,0,0,0.25)]"
             /> */}
 
-            <div className="flex items-center justify-between gap-4 border-b-[3px] border-[#2A1D1A] bg-[#D9457F] px-[22px] pb-3.5 pt-11 text-[#F2E5C6]">
+            <div className="flex items-center justify-between gap-4 border-b-[3px] border-[#2A1D1A] bg-[#D9457F] px-4 pb-3.5 pt-11 text-[#F2E5C6] sm:px-[22px]">
               <span className="text-[12px] font-bold tracking-[0.22em]">
                 PORTFOLIO ID
               </span>
               <span className="font-note text-[22px] leading-none">No. 2026</span>
             </div>
 
-            <div className="p-[22px]">
-              <div className="relative h-[240px] overflow-hidden border-2 border-[#2A1D1A]">
+            <div className="p-4 sm:p-[22px]">
+              <div className="relative h-[200px] overflow-hidden border-2 border-[#2A1D1A] sm:h-[240px]">
                 <img
                   src="/assets/profile/portfolio_card.webp"
                   alt="Phal Chhoeunthebdey"
