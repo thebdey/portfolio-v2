@@ -136,7 +136,7 @@ export function Intro() {
                 ease: EASE_OUT,
               }}
             >
-              {noOrphan(thirdBefore)} <CameraTile />{' '}
+              {noOrphan(thirdBefore)}{' '}
               {noOrphan(`and sort out${thirdAfter}`)}
             </motion.p>
           </div>
