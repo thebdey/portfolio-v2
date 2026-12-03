@@ -150,10 +150,10 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="relative z-[1] mt-5 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3 px-0 pb-4 pt-0 text-[11px] font-bold sm:mt-6 sm:px-2 sm:pb-4 sm:text-[12px]">
+      <div className="relative z-[1] mt-5 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3 px-0 pb-[max(1rem,env(safe-area-inset-bottom))] pt-0 text-[11px] font-bold sm:mt-6 sm:gap-x-6 sm:px-2 sm:pb-4 sm:text-[12px]">
         <span className="text-[13px] sm:text-[14px]">thebdey</span>
-        <div className="flex flex-wrap items-center justify-end gap-3 sm:gap-4">
-          <span className="text-right">© 2026 · Phnom Penh · Built with React, Vite &amp; Tailwind CSS</span>
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-3 sm:flex-initial sm:gap-4">
+          <span className="min-w-0 text-right leading-[1.35]">© 2026 · Phnom Penh · Built with React, Vite &amp; Tailwind CSS</span>
           <button
             type="button"
             onClick={scrollToTop}
@@ -184,7 +184,7 @@ function ContactLink({
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
-      className="foot-link group flex items-center gap-3 border-b-2 border-[#2A1D1A] px-0 py-1.5 sm:gap-4 sm:py-2"
+      className="foot-link group flex min-h-[44px] items-center gap-3 border-b-2 border-[#2A1D1A] px-0 py-2 sm:gap-4"
     >
       <span
         aria-hidden="true"
@@ -192,7 +192,7 @@ function ContactLink({
       >
         {label}
       </span>
-      <span className="font-hand min-w-0 text-[20px] font-bold leading-[1.1] sm:text-[22px]">{children}</span>
+      <span className="font-hand min-w-0 break-words text-[20px] font-bold leading-[1.1] sm:text-[22px]">{children}</span>
     </a>
   )
 }
